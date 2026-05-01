@@ -16,20 +16,29 @@ from perfetto_cli.core.trace_session import (
 @pytest.fixture
 def session_dir(tmp_path):
     session_file = tmp_path / "trace-session.json"
-    with patch("perfetto_cli.core.trace_session.SESSION_DIR", tmp_path), \
-         patch("perfetto_cli.core.trace_session.SESSION_FILE", session_file):
+    with (
+        patch("perfetto_cli.core.trace_session.SESSION_DIR", tmp_path),
+        patch("perfetto_cli.core.trace_session.SESSION_FILE", session_file),
+    ):
         yield tmp_path, session_file
 
 
 class TestTraceSession:
     def test_create(self):
-        session = TraceSession.create(pid=123, serial="DEV1", device_trace_path="/data/local/tmp/trace.pb")
+        session = TraceSession.create(
+            pid=123, serial="DEV1", device_trace_path="/data/local/tmp/trace.pb"
+        )
         assert session.pid == 123
         assert session.serial == "DEV1"
         assert session.start_time
 
     def test_round_trip(self):
-        session = TraceSession(pid=42, serial="S1", device_trace_path="/tmp/t.pb", start_time="2025-01-01T00:00:00")
+        session = TraceSession(
+            pid=42,
+            serial="S1",
+            device_trace_path="/tmp/t.pb",
+            start_time="2025-01-01T00:00:00",
+        )
         d = session.to_dict()
         restored = TraceSession.from_dict(d)
         assert restored.pid == session.pid
@@ -41,7 +50,9 @@ class TestTraceSession:
 class TestSessionPersistence:
     def test_save_and_load(self, session_dir):
         _, session_file = session_dir
-        session = TraceSession.create(pid=100, serial="DEV", device_trace_path="/tmp/trace.pb")
+        session = TraceSession.create(
+            pid=100, serial="DEV", device_trace_path="/tmp/trace.pb"
+        )
         save_session(session)
         assert session_file.exists()
 
@@ -74,11 +85,15 @@ class TestSessionPersistence:
 class TestIsSessionActive:
     @patch("perfetto_cli.core.trace_session.is_process_running", return_value=True)
     def test_active(self, mock_running):
-        session = TraceSession(pid=42, serial="S1", device_trace_path="/tmp/t.pb", start_time="now")
+        session = TraceSession(
+            pid=42, serial="S1", device_trace_path="/tmp/t.pb", start_time="now"
+        )
         assert is_session_active(session) is True
         mock_running.assert_called_once_with(42, serial="S1")
 
     @patch("perfetto_cli.core.trace_session.is_process_running", return_value=False)
     def test_inactive(self, mock_running):
-        session = TraceSession(pid=42, serial="S1", device_trace_path="/tmp/t.pb", start_time="now")
+        session = TraceSession(
+            pid=42, serial="S1", device_trace_path="/tmp/t.pb", start_time="now"
+        )
         assert is_session_active(session) is False

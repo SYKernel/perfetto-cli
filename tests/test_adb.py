@@ -73,7 +73,10 @@ class TestRunAdbCommand:
         with pytest.raises(AdbNotFoundError):
             run_adb_command(["devices"])
 
-    @patch("perfetto_cli.core.adb.subprocess.run", side_effect=subprocess.TimeoutExpired(cmd="adb", timeout=5))
+    @patch(
+        "perfetto_cli.core.adb.subprocess.run",
+        side_effect=subprocess.TimeoutExpired(cmd="adb", timeout=5),
+    )
     def test_timeout(self, mock_run):
         with pytest.raises(AdbError, match="timed out"):
             run_adb_command(["shell", "sleep", "100"], timeout=5)

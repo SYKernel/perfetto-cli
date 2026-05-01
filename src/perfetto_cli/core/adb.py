@@ -21,7 +21,9 @@ class MultipleDevicesError(AdbError):
     def __init__(self, devices: list[DeviceInfo]) -> None:
         self.devices = devices
         serials = ", ".join(d.serial for d in devices)
-        super().__init__(f"Multiple devices connected: {serials}. Use -s <serial> to specify.")
+        super().__init__(
+            f"Multiple devices connected: {serials}. Use -s <serial> to specify."
+        )
 
 
 @dataclass
@@ -59,7 +61,9 @@ def run_adb_command(
             timeout=timeout,
         )
         if check and result.returncode != 0:
-            raise AdbError(f"adb command failed: {' '.join(cmd)}\n{result.stderr.strip()}")
+            raise AdbError(
+                f"adb command failed: {' '.join(cmd)}\n{result.stderr.strip()}"
+            )
         return result
     except FileNotFoundError:
         raise AdbNotFoundError("adb not found. Install Android SDK Platform Tools.")
@@ -75,7 +79,9 @@ def list_devices() -> list[DeviceInfo]:
         parts = line.split()
         if len(parts) >= 2 and parts[1] == "device":
             desc = " ".join(parts[2:]) if len(parts) > 2 else ""
-            devices.append(DeviceInfo(serial=parts[0], state=parts[1], description=desc))
+            devices.append(
+                DeviceInfo(serial=parts[0], state=parts[1], description=desc)
+            )
     return devices
 
 
@@ -84,7 +90,9 @@ def resolve_device(serial: str | None = None) -> str:
         return serial
     devices = list_devices()
     if not devices:
-        raise NoDeviceError("No devices connected. Connect a device via USB or start an emulator.")
+        raise NoDeviceError(
+            "No devices connected. Connect a device via USB or start an emulator."
+        )
     if len(devices) > 1:
         raise MultipleDevicesError(devices)
     return devices[0].serial

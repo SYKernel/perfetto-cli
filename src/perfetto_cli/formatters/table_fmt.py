@@ -15,7 +15,9 @@ def _truncate(value: str, max_len: int) -> str:
     return value[: max_len - 1] + "…"
 
 
-def format_table(result: CommandResult, render_config: RenderConfig | None = None) -> str:
+def format_table(
+    result: CommandResult, render_config: RenderConfig | None = None
+) -> str:
     console = Console(file=None, force_terminal=False, no_color=True)
 
     if not result.success and result.error:

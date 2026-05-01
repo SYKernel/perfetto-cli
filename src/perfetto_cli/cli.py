@@ -20,14 +20,22 @@ class AppContext:
         self.tp_path: str | None = None
         self.tp: TraceProcessorWrapper | None = None
 
-    def output(self, result: CommandResult, render_config: RenderConfig | None = None) -> None:
+    def output(
+        self, result: CommandResult, render_config: RenderConfig | None = None
+    ) -> None:
         if not result.success:
             if self.format == "json":
                 sys.stdout.write(format_output(result, "json", render_config) + "\n")
             else:
                 if result.error:
-                    output_error(result.error.code, result.error.message, result.error.details)
-            exit_code = ExitCode.USER_ERROR if result.error and result.error.code == "INVALID_QUERY" else ExitCode.QUERY_FAILED
+                    output_error(
+                        result.error.code, result.error.message, result.error.details
+                    )
+            exit_code = (
+                ExitCode.USER_ERROR
+                if result.error and result.error.code == "INVALID_QUERY"
+                else ExitCode.QUERY_FAILED
+            )
             sys.exit(exit_code)
             return
         sys.stdout.write(format_output(result, self.format, render_config) + "\n")
@@ -44,11 +52,25 @@ pass_ctx = click.make_pass_decorator(AppContext, ensure=True)
 @click.version_option(version=__version__, prog_name="perfetto-cli")
 @click.option("-t", "--trace", required=False, help="Trace file path")
 @click.option("-p", "--process", default=None, help="Process name filter")
-@click.option("-f", "--format", "fmt", type=click.Choice(["json", "table", "text"]), default="text", help="Output format")
+@click.option(
+    "-f",
+    "--format",
+    "fmt",
+    type=click.Choice(["json", "table", "text"]),
+    default="text",
+    help="Output format",
+)
 @click.option("-v", "--verbose", is_flag=True, help="Verbose output")
 @click.option("--tp-path", default=None, help="Custom trace_processor binary path")
 @click.pass_context
-def cli(ctx: click.Context, trace: str | None, process: str | None, fmt: str, verbose: bool, tp_path: str | None) -> None:
+def cli(
+    ctx: click.Context,
+    trace: str | None,
+    process: str | None,
+    fmt: str,
+    verbose: bool,
+    tp_path: str | None,
+) -> None:
     """Perfetto trace analysis CLI"""
     app = ctx.ensure_object(AppContext)
     app.format = fmt

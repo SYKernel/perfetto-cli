@@ -11,7 +11,9 @@ def _frame_jank_text(result: dict) -> str:
         return "No jank frames detected."
     lines = [f"Jank Frames: {result.get('totalCount')}"]
     for f in frames[:20]:
-        lines.append(f"  [{f.get('jank_classification')}] {f.get('duration_ms')}ms @ {f.get('timestamp_ms')}ms - {f.get('jank_source')}")
+        lines.append(
+            f"  [{f.get('jank_classification')}] {f.get('duration_ms')}ms @ {f.get('timestamp_ms')}ms - {f.get('jank_source')}"
+        )
     if len(frames) > 20:
         lines.append(f"  ... and {len(frames) - 20} more")
     return "\n".join(lines)
@@ -34,7 +36,11 @@ def _frame_summary_text(result: dict) -> str:
     lines.append(f"  Total Frames:   {result.get('total_frames')}")
     lines.append(f"  Jank Frames:    {result.get('jank_frames')}")
     jank_rate = result.get("jank_rate_percent")
-    lines.append(f"  Jank Rate:      {jank_rate:.1f}%" if isinstance(jank_rate, (int, float)) else "  Jank Rate:      ?%")
+    lines.append(
+        f"  Jank Rate:      {jank_rate:.1f}%"
+        if isinstance(jank_rate, (int, float))
+        else "  Jank Rate:      ?%"
+    )
     lines.append(f"  Rating:         {result.get('performance_rating')}")
     if result.get("avg_cpu_time_ms") is not None:
         lines.append(f"  Avg CPU Time:   {result['avg_cpu_time_ms']:.2f}ms")
@@ -53,17 +59,24 @@ def frame() -> None:
 
 @frame.command("jank")
 @click.option("--threshold", default="16", help="Jank threshold in ms")
-@click.option("--severity", default=None, help="Filter by severity: JANK|BIG_JANK|HUGE_JANK")
+@click.option(
+    "--severity", default=None, help="Filter by severity: JANK|BIG_JANK|HUGE_JANK"
+)
 @click.pass_context
 def frame_jank(ctx: click.Context, threshold: str, severity: str | None) -> None:
     """Detect jank frames"""
     from perfetto_cli.cli import require_trace, require_process, AppContext
+
     app: AppContext = ctx.find_object(AppContext)  # type: ignore[assignment]
     tp = require_trace(app)
     process_name = require_process(app)
     safe_proc = process_name.replace("'", "''")
     thresh = float(threshold)
-    sev_clause = f"AND atl.jank_severity_type IN ('{(severity or '').replace(chr(39), chr(39)*2)}')" if severity else ""
+    sev_clause = (
+        f"AND atl.jank_severity_type IN ('{(severity or '').replace(chr(39), chr(39) * 2)}')"
+        if severity
+        else ""
+    )
 
     primary_sql = f"""
         INCLUDE PERFETTO MODULE android.frames.timeline;
@@ -92,7 +105,7 @@ def frame_jank(ctx: click.Context, threshold: str, severity: str | None) -> None
           SELECT a.ts, a.dur, a.upid, a.layer_name, a.jank_type, a.jank_severity_type,
                  a.display_frame_token, a.surface_frame_token
           FROM actual_frame_timeline_slice a JOIN process p ON a.upid = p.upid
-          WHERE p.name = '{safe_proc}' AND a.dur > ({thresh} * 1e6) {sev_clause.replace('atl.', 'a.')}
+          WHERE p.name = '{safe_proc}' AND a.dur > ({thresh} * 1e6) {sev_clause.replace("atl.", "a.")}
         ), overrun_calc AS (
           SELECT f.*, (f.ts + f.dur) AS actual_end,
                  (SELECT e.ts + e.dur FROM expected_frame_timeline_slice e
@@ -152,17 +165,38 @@ def frame_jank(ctx: click.Context, threshold: str, severity: str | None) -> None
             pass
 
     if not frames:
-        app.output(CommandResult(
-            process_name=process_name, trace_path=app.trace, success=False,
-            error=ErrorInfo("FRAME_DATA_UNAVAILABLE", "Frame timeline data not available in this trace."),
-            result={},
-        ), frame_jank_render)
+        app.output(
+            CommandResult(
+                process_name=process_name,
+                trace_path=app.trace,
+                success=False,
+                error=ErrorInfo(
+                    "FRAME_DATA_UNAVAILABLE",
+                    "Frame timeline data not available in this trace.",
+                ),
+                result={},
+            ),
+            frame_jank_render,
+        )
         return
 
-    app.output(CommandResult(
-        process_name=process_name, trace_path=app.trace, success=True,
-        result={"totalCount": len(frames), "frames": frames, "filters": {"process_name": process_name, "jank_threshold_ms": thresh, "severity_filter": severity}},
-    ), frame_jank_render)
+    app.output(
+        CommandResult(
+            process_name=process_name,
+            trace_path=app.trace,
+            success=True,
+            result={
+                "totalCount": len(frames),
+                "frames": frames,
+                "filters": {
+                    "process_name": process_name,
+                    "jank_threshold_ms": thresh,
+                    "severity_filter": severity,
+                },
+            },
+        ),
+        frame_jank_render,
+    )
 
 
 @frame.command("summary")
@@ -170,6 +204,7 @@ def frame_jank(ctx: click.Context, threshold: str, severity: str | None) -> None
 def frame_summary(ctx: click.Context) -> None:
     """Frame performance summary"""
     from perfetto_cli.cli import require_trace, require_process, AppContext
+
     app: AppContext = ctx.find_object(AppContext)  # type: ignore[assignment]
     tp = require_trace(app)
     process_name = require_process(app)
@@ -240,18 +275,34 @@ def frame_summary(ctx: click.Context) -> None:
                 summary["slow_frames"] = None
                 jank_rate = summary.get("jank_rate_percent") or 0
                 summary["performance_rating"] = (
-                    "EXCELLENT" if jank_rate < 1 else
-                    "GOOD" if jank_rate < 5 else
-                    "ACCEPTABLE" if jank_rate < 10 else "POOR"
+                    "EXCELLENT"
+                    if jank_rate < 1
+                    else "GOOD"
+                    if jank_rate < 5
+                    else "ACCEPTABLE"
+                    if jank_rate < 10
+                    else "POOR"
                 )
         except Exception:
             pass
 
     if summary is None:
         summary = {
-            "total_frames": 0, "jank_frames": None, "jank_rate_percent": 0,
-            "slow_frames": None, "big_jank_frames": None, "huge_jank_frames": None,
+            "total_frames": 0,
+            "jank_frames": None,
+            "jank_rate_percent": 0,
+            "slow_frames": None,
+            "big_jank_frames": None,
+            "huge_jank_frames": None,
             "performance_rating": "UNKNOWN",
         }
 
-    app.output(CommandResult(process_name=process_name, trace_path=app.trace, success=True, result=summary), frame_summary_render)
+    app.output(
+        CommandResult(
+            process_name=process_name,
+            trace_path=app.trace,
+            success=True,
+            result=summary,
+        ),
+        frame_summary_render,
+    )

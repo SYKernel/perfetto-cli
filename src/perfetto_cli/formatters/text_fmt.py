@@ -6,7 +6,9 @@ from rich.console import Console
 from perfetto_cli.types import CommandResult, RenderConfig
 
 
-def format_text(result: CommandResult, render_config: RenderConfig | None = None) -> str:
+def format_text(
+    result: CommandResult, render_config: RenderConfig | None = None
+) -> str:
     lines: list[str] = []
 
     status = "[green]SUCCESS[/green]" if result.success else "[red]FAILED[/red]"

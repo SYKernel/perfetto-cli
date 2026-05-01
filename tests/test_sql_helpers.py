@@ -74,7 +74,9 @@ class TestIsValidPerfettoSql:
         assert "Statement count" in reason
 
     def test_custom_limits(self):
-        ok, reason = is_valid_perfetto_sql("SELECT 1; SELECT 2; SELECT 3", max_statements=2)
+        ok, reason = is_valid_perfetto_sql(
+            "SELECT 1; SELECT 2; SELECT 3", max_statements=2
+        )
         assert ok is False
 
 
@@ -111,7 +113,10 @@ class TestDetectLastStatementType:
         assert detect_last_statement_type("SELECT 1") == "SELECT"
 
     def test_multi_statement(self):
-        assert detect_last_statement_type("INCLUDE PERFETTO MODULE foo; SELECT 1") == "SELECT"
+        assert (
+            detect_last_statement_type("INCLUDE PERFETTO MODULE foo; SELECT 1")
+            == "SELECT"
+        )
 
     def test_create(self):
         assert detect_last_statement_type("CREATE TABLE t (id INT)") == "CREATE"

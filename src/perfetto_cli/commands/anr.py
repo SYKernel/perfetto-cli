@@ -30,7 +30,9 @@ def _anr_detect_text(result: dict) -> str:
         return "No ANR events detected."
     lines = [f"ANR Events Detected: {len(anrs)}"]
     for a in anrs:
-        lines.append(f"  [{a.get('severity')}] {a.get('process_name')} @ {a.get('timestampMs')}ms - {a.get('subject', 'N/A')}")
+        lines.append(
+            f"  [{a.get('severity')}] {a.get('process_name')} @ {a.get('timestampMs')}ms - {a.get('subject', 'N/A')}"
+        )
     return "\n".join(lines)
 
 
@@ -76,11 +78,14 @@ def anr() -> None:
 
 @anr.command("detect")
 @click.option("--min-duration", default="0", help="Minimum ANR duration filter (ms)")
-@click.option("--time-range", default=None, help="Time range filter (ns), format: start,end")
+@click.option(
+    "--time-range", default=None, help="Time range filter (ns), format: start,end"
+)
 @click.pass_context
 def anr_detect(ctx: click.Context, min_duration: str, time_range: str | None) -> None:
     """Detect ANR events in trace"""
     from perfetto_cli.cli import require_trace, AppContext
+
     app: AppContext = ctx.find_object(AppContext)  # type: ignore[assignment]
     tp = require_trace(app)
     process_name = app.process
@@ -91,7 +96,11 @@ def anr_detect(ctx: click.Context, min_duration: str, time_range: str | None) ->
         s, e = float(parts[0]), float(parts[1])
         time_filter = f"AND ts >= {s} * 1e6 AND ts <= {e} * 1e6"
 
-    proc_filter = f"AND process_name GLOB '{(process_name or '').replace(chr(39), chr(39)*2)}'" if process_name else ""
+    proc_filter = (
+        f"AND process_name GLOB '{(process_name or '').replace(chr(39), chr(39) * 2)}'"
+        if process_name
+        else ""
+    )
 
     sql = f"""
         INCLUDE PERFETTO MODULE android.anrs;
@@ -131,7 +140,11 @@ def anr_detect(ctx: click.Context, min_duration: str, time_range: str | None) ->
             result={
                 "totalCount": len(anrs),
                 "anrs": anrs,
-                "filters": {"process_name": process_name, "min_duration_ms": int(min_duration), "time_range": time_range},
+                "filters": {
+                    "process_name": process_name,
+                    "min_duration_ms": int(min_duration),
+                    "time_range": time_range,
+                },
             },
         )
         app.output(result, anr_detect_render)
@@ -142,7 +155,9 @@ def anr_detect(ctx: click.Context, min_duration: str, time_range: str | None) ->
                 process_name=process_name or "not-specified",
                 trace_path=app.trace,
                 success=False,
-                error=ErrorInfo("ANR_DATA_UNAVAILABLE", "This trace does not contain ANR data."),
+                error=ErrorInfo(
+                    "ANR_DATA_UNAVAILABLE", "This trace does not contain ANR data."
+                ),
                 result={},
             )
             app.output(result, anr_detect_render)
@@ -157,6 +172,7 @@ def anr_detect(ctx: click.Context, min_duration: str, time_range: str | None) ->
 def anr_root_cause(ctx: click.Context, anr_timestamp: str, window: str) -> None:
     """Analyze ANR root causes"""
     from perfetto_cli.cli import require_trace, AppContext
+
     app: AppContext = ctx.find_object(AppContext)  # type: ignore[assignment]
     tp = require_trace(app)
     process_name = app.process
@@ -187,13 +203,16 @@ def anr_root_cause(ctx: click.Context, anr_timestamp: str, window: str) -> None:
             ORDER BY ts.dur DESC LIMIT 20;
         """
         for r in tp.query(sql):
-            main_thread_blocks.append({
-                "tsMs": math.floor((r.get("ts") or 0) / 1e6),
-                "durMs": (r.get("dur") or 0) / 1e6,
-                "state": r.get("state"), "ioWait": r.get("io_wait"),
-                "wakerThreadName": r.get("waker_thread_name"),
-                "wakerProcessName": r.get("waker_process_name"),
-            })
+            main_thread_blocks.append(
+                {
+                    "tsMs": math.floor((r.get("ts") or 0) / 1e6),
+                    "durMs": (r.get("dur") or 0) / 1e6,
+                    "state": r.get("state"),
+                    "ioWait": r.get("io_wait"),
+                    "wakerThreadName": r.get("waker_thread_name"),
+                    "wakerProcessName": r.get("waker_process_name"),
+                }
+            )
     except Exception as e:
         notes.append(f"mainThreadBlocks unavailable: {e}")
 
@@ -209,16 +228,24 @@ def anr_root_cause(ctx: click.Context, anr_timestamp: str, window: str) -> None:
             ORDER BY client_dur DESC LIMIT 30;
         """
         for r in tp.query(sql):
-            binder_delays.append({
-                "binderTxnId": r.get("binder_txn_id"),
-                "clientTsMs": math.floor((r.get("ts") or 0) / 1e6),
-                "clientDurMs": (r.get("dur") or 0) / 1e6,
-                "serverProcess": r.get("server_process"), "aidlName": r.get("aidl_name"),
-                "methodName": r.get("method_name"), "clientMainThread": r.get("is_main_thread"),
-            })
+            binder_delays.append(
+                {
+                    "binderTxnId": r.get("binder_txn_id"),
+                    "clientTsMs": math.floor((r.get("ts") or 0) / 1e6),
+                    "clientDurMs": (r.get("dur") or 0) / 1e6,
+                    "serverProcess": r.get("server_process"),
+                    "aidlName": r.get("aidl_name"),
+                    "methodName": r.get("method_name"),
+                    "clientMainThread": r.get("is_main_thread"),
+                }
+            )
     except Exception as e:
         msg = str(e)
-        if "android_binder_txns" in msg or "android.binder" in msg or "no such" in msg.lower():
+        if (
+            "android_binder_txns" in msg
+            or "android.binder" in msg
+            or "no such" in msg.lower()
+        ):
             notes.append("binderDelays unavailable (module not present in trace)")
         else:
             notes.append(f"binderDelays error: {e}")
@@ -236,7 +263,10 @@ def anr_root_cause(ctx: click.Context, anr_timestamp: str, window: str) -> None:
             if not rows:
                 notes.append("memoryPressure: no MemAvailable samples")
                 return None
-            return {"tsMs": math.floor((rows[0].get("ts") or 0) / 1e6), "availableMemoryMb": rows[0].get("available_memory_mb")}
+            return {
+                "tsMs": math.floor((rows[0].get("ts") or 0) / 1e6),
+                "availableMemoryMb": rows[0].get("available_memory_mb"),
+            }
         except Exception as e:
             notes.append(f"memoryPressure unavailable: {e}")
             return None
@@ -245,7 +275,9 @@ def anr_root_cause(ctx: click.Context, anr_timestamp: str, window: str) -> None:
     mem_end = query_mem(end_ns)
     start_mb = mem_start.get("availableMemoryMb") if mem_start else None
     end_mb = mem_end.get("availableMemoryMb") if mem_end else None
-    delta_mb = (end_mb - start_mb) if start_mb is not None and end_mb is not None else None
+    delta_mb = (
+        (end_mb - start_mb) if start_mb is not None and end_mb is not None else None
+    )
 
     # Lock contention
     lock_contention: list[dict] = []
@@ -262,14 +294,16 @@ def anr_root_cause(ctx: click.Context, anr_timestamp: str, window: str) -> None:
                 ORDER BY dur DESC LIMIT 20;
             """
             for r in tp.query(sql):
-                lock_contention.append({
-                    "blockedThreadName": r.get("blocked_thread_name"),
-                    "blockingThreadName": r.get("blocking_thread_name"),
-                    "blockedMethod": r.get("blocked_method_name"),
-                    "shortBlockingMethod": r.get("short_blocking_method_name"),
-                    "durMs": (r.get("dur") or 0) / 1e6,
-                    "tsMs": math.floor((r.get("ts") or 0) / 1e6),
-                })
+                lock_contention.append(
+                    {
+                        "blockedThreadName": r.get("blocked_thread_name"),
+                        "blockingThreadName": r.get("blocking_thread_name"),
+                        "blockedMethod": r.get("blocked_method_name"),
+                        "shortBlockingMethod": r.get("short_blocking_method_name"),
+                        "durMs": (r.get("dur") or 0) / 1e6,
+                        "tsMs": math.floor((r.get("ts") or 0) / 1e6),
+                    }
+                )
         except Exception as e:
             msg = str(e)
             if "android_monitor_contention" in msg or "no such" in msg.lower():
@@ -288,16 +322,24 @@ def anr_root_cause(ctx: click.Context, anr_timestamp: str, window: str) -> None:
             likely.append("binder_delay")
             rationale.append(f"{len(long_binders)} slow binder txn(s) >= 500ms")
     if main_thread_blocks:
-        io_blocks = [m for m in main_thread_blocks if m.get("ioWait") == 1 or m.get("state") == "D"]
+        io_blocks = [
+            m
+            for m in main_thread_blocks
+            if m.get("ioWait") == 1 or m.get("state") == "D"
+        ]
         long_blocks = [m for m in main_thread_blocks if (m.get("durMs") or 0) >= 500]
         if io_blocks and long_blocks:
             likely.append("io_wait")
-            rationale.append(f"Main thread IO/sleep with long block, count={len(long_blocks)}")
+            rationale.append(
+                f"Main thread IO/sleep with long block, count={len(long_blocks)}"
+            )
     if lock_contention:
         long_locks = [lk for lk in lock_contention if (lk.get("durMs") or 0) >= 300]
         if long_locks:
             likely.append("lock_contention")
-            rationale.append(f"Java monitor contention on main thread, count={len(long_locks)}")
+            rationale.append(
+                f"Java monitor contention on main thread, count={len(long_locks)}"
+            )
     if end_mb is not None and end_mb < 200:
         likely.append("memory_pressure")
         rationale.append(f"Low MemAvailable at window end (~{math.floor(end_mb)} MB)")
@@ -312,10 +354,20 @@ def anr_root_cause(ctx: click.Context, anr_timestamp: str, window: str) -> None:
         result={
             "window": {"startMs": start_ms, "endMs": end_ms},
             "filters": {"process_name": process_name},
-            "mainThreadBlocks": main_thread_blocks, "binderDelays": binder_delays,
+            "mainThreadBlocks": main_thread_blocks,
+            "binderDelays": binder_delays,
             "memoryPressure": {"start": mem_start, "end": mem_end, "deltaMb": delta_mb},
             "lockContention": lock_contention,
-            "insights": {"likelyCauses": likely, "rationale": rationale, "signalsUsed": ["mainThreadBlocks", "binderDelays", "lockContention", "memoryPressure"]},
+            "insights": {
+                "likelyCauses": likely,
+                "rationale": rationale,
+                "signalsUsed": [
+                    "mainThreadBlocks",
+                    "binderDelays",
+                    "lockContention",
+                    "memoryPressure",
+                ],
+            },
             "notes": notes,
         },
     )

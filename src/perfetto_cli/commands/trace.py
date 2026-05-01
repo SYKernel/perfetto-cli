@@ -44,11 +44,23 @@ def trace() -> None:
 
 
 @trace.command("start")
-@click.option("-c", "--config", "config_path", default=None, help="Custom perfetto trace config file (text protobuf)")
-@click.option("-d", "--duration", default=None, help="Trace duration (e.g., 10s, 5000ms, 1m)")
-@click.option("--buffer-size", default=None, help="Ring buffer size (e.g., 32mb, 65536kb)")
+@click.option(
+    "-c",
+    "--config",
+    "config_path",
+    default=None,
+    help="Custom perfetto trace config file (text protobuf)",
+)
+@click.option(
+    "-d", "--duration", default=None, help="Trace duration (e.g., 10s, 5000ms, 1m)"
+)
+@click.option(
+    "--buffer-size", default=None, help="Ring buffer size (e.g., 32mb, 65536kb)"
+)
 @click.option("-s", "--serial", default=None, help="Device serial number")
-@click.option("--force", is_flag=True, help="Force start, stopping any existing session")
+@click.option(
+    "--force", is_flag=True, help="Force start, stopping any existing session"
+)
 def trace_start(
     config_path: str | None,
     duration: str | None,
@@ -122,7 +134,9 @@ def trace_start(
     except AdbError as e:
         _abort(f"Failed to start perfetto on device: {e}", ExitCode.INTERNAL_ERROR)
 
-    pid_text = result.stdout.strip().splitlines()[-1].strip() if result.stdout.strip() else ""
+    pid_text = (
+        result.stdout.strip().splitlines()[-1].strip() if result.stdout.strip() else ""
+    )
     try:
         pid = int(pid_text)
     except ValueError:
@@ -147,7 +161,12 @@ def trace_start(
 
 
 @trace.command("stop")
-@click.option("-o", "--output-dir", default=".", help="Directory to save trace file (default: current directory)")
+@click.option(
+    "-o",
+    "--output-dir",
+    default=".",
+    help="Directory to save trace file (default: current directory)",
+)
 @click.option("-s", "--serial", default=None, help="Device serial number")
 def trace_stop(output_dir: str, serial: str | None) -> None:
     """Stop Perfetto trace capture and pull trace file"""
@@ -197,12 +216,34 @@ def trace_stop(output_dir: str, serial: str | None) -> None:
 
 
 @trace.command("run")
-@click.option("-c", "--config", "config_path", default=None, help="Custom perfetto trace config file (text protobuf)")
-@click.option("-d", "--duration", default="10s", show_default=True, help="Trace duration (e.g., 10s, 5000ms, 1m)")
-@click.option("--buffer-size", default=None, help="Ring buffer size (e.g., 32mb, 65536kb)")
-@click.option("-o", "--output", "output_path", default=None, help="Output trace file path (default: ./trace-<timestamp>.perfetto-trace)")
+@click.option(
+    "-c",
+    "--config",
+    "config_path",
+    default=None,
+    help="Custom perfetto trace config file (text protobuf)",
+)
+@click.option(
+    "-d",
+    "--duration",
+    default="10s",
+    show_default=True,
+    help="Trace duration (e.g., 10s, 5000ms, 1m)",
+)
+@click.option(
+    "--buffer-size", default=None, help="Ring buffer size (e.g., 32mb, 65536kb)"
+)
+@click.option(
+    "-o",
+    "--output",
+    "output_path",
+    default=None,
+    help="Output trace file path (default: ./trace-<timestamp>.perfetto-trace)",
+)
 @click.option("-s", "--serial", default=None, help="Device serial number")
-@click.option("--force", is_flag=True, help="Force start, stopping any existing session")
+@click.option(
+    "--force", is_flag=True, help="Force start, stopping any existing session"
+)
 def trace_run(
     config_path: str | None,
     duration: str,
@@ -280,7 +321,9 @@ def trace_run(
     except AdbError as e:
         _abort(f"Failed to start perfetto on device: {e}", ExitCode.INTERNAL_ERROR)
 
-    pid_text = result.stdout.strip().splitlines()[-1].strip() if result.stdout.strip() else ""
+    pid_text = (
+        result.stdout.strip().splitlines()[-1].strip() if result.stdout.strip() else ""
+    )
     try:
         pid = int(pid_text)
     except ValueError:

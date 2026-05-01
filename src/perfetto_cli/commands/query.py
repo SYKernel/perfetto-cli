@@ -5,7 +5,11 @@ import math
 import click
 
 from perfetto_cli.types import CommandResult, ErrorInfo, RenderConfig, TableColumn
-from perfetto_cli.utils.sql_helpers import is_valid_perfetto_sql, detect_last_statement_type, split_statements
+from perfetto_cli.utils.sql_helpers import (
+    is_valid_perfetto_sql,
+    detect_last_statement_type,
+    split_statements,
+)
 
 
 def _query_sql_text(result: dict) -> str:
@@ -32,11 +36,15 @@ def _find_slices_text(result: dict) -> str:
         return f"No slices found matching pattern: {filters.get('pattern')}"
     lines = [f"Slice Search Results: {len(aggs)} unique names"]
     for a in aggs[:15]:
-        lines.append(f"  {a.get('name')} ({a.get('count')}x): avg={(a.get('avgMs') or 0):.1f}ms, max={(a.get('maxMs') or 0):.1f}ms")
+        lines.append(
+            f"  {a.get('name')} ({a.get('count')}x): avg={(a.get('avgMs') or 0):.1f}ms, max={(a.get('maxMs') or 0):.1f}ms"
+        )
     if examples:
         lines.append(f"  Top Examples ({len(examples)}):")
         for e in examples[:5]:
-            lines.append(f"    {(e.get('dur_ms') or 0):.1f}ms @ {e.get('ts_ms')}ms [{e.get('process_name', 'unknown')}]")
+            lines.append(
+                f"    {(e.get('dur_ms') or 0):.1f}ms @ {e.get('ts_ms')}ms [{e.get('process_name', 'unknown')}]"
+            )
     return "\n".join(lines)
 
 
@@ -57,13 +65,19 @@ def _slice_info_text(result: dict) -> str:
     summary = result.get("durationSummary") or {}
     examples = result.get("examples") or []
     others = result.get("otherSlices") or []
-    lines = [f'Slice Info: "{result.get("sliceName")}" ({result.get("totalCount")} occurrences)']
+    lines = [
+        f'Slice Info: "{result.get("sliceName")}" ({result.get("totalCount")} occurrences)'
+    ]
     if summary:
-        lines.append(f"  Duration: min={(summary.get('minMs') or 0):.2f}ms, avg={(summary.get('avgMs') or 0):.2f}ms, max={(summary.get('maxMs') or 0):.2f}ms")
+        lines.append(
+            f"  Duration: min={(summary.get('minMs') or 0):.2f}ms, avg={(summary.get('avgMs') or 0):.2f}ms, max={(summary.get('maxMs') or 0):.2f}ms"
+        )
     if examples:
         lines.append(f"  Top {min(5, len(examples))} by duration:")
         for e in examples[:5]:
-            lines.append(f"    {(e.get('dur_ms') or 0):.1f}ms @ {e.get('ts_ms')}ms [{e.get('thread_name', 'N/A')}]")
+            lines.append(
+                f"    {(e.get('dur_ms') or 0):.1f}ms @ {e.get('ts_ms')}ms [{e.get('thread_name', 'N/A')}]"
+            )
     if others:
         lines.append(f"  Similar: {', '.join(others[:5])}")
     return "\n".join(lines)
@@ -85,6 +99,7 @@ def query_sql(ctx: click.Context, sql_query: str | None, sql_file: str | None) -
     """Execute arbitrary PerfettoSQL"""
     from perfetto_cli.cli import require_trace, AppContext
     import sys
+
     app: AppContext = ctx.find_object(AppContext)  # type: ignore[assignment]
     tp = require_trace(app)
     process_name = app.process
@@ -100,11 +115,16 @@ def query_sql(ctx: click.Context, sql_query: str | None, sql_file: str | None) -
 
     ok, reason = is_valid_perfetto_sql(sql)
     if not ok:
-        app.output(CommandResult(
-            process_name=process_name or "not-specified", trace_path=app.trace, success=False,
-            error=ErrorInfo("INVALID_QUERY", reason or ""),
-            result={"query": sql},
-        ), query_sql_render)
+        app.output(
+            CommandResult(
+                process_name=process_name or "not-specified",
+                trace_path=app.trace,
+                success=False,
+                error=ErrorInfo("INVALID_QUERY", reason or ""),
+                result={"query": sql},
+            ),
+            query_sql_render,
+        )
         return
 
     try:
@@ -113,17 +133,34 @@ def query_sql(ctx: click.Context, sql_query: str | None, sql_file: str | None) -
         stmt_count = len(split_statements(sql))
         last_type = detect_last_statement_type(sql)
 
-        app.output(CommandResult(
-            process_name=process_name or "not-specified", trace_path=app.trace, success=True,
-            result={"query": sql, "columns": columns, "rows": rows, "rowCount": len(rows),
-                    "scriptStatementCount": stmt_count, "lastStatementType": last_type, "returnsRows": len(columns) > 0},
-        ), query_sql_render)
+        app.output(
+            CommandResult(
+                process_name=process_name or "not-specified",
+                trace_path=app.trace,
+                success=True,
+                result={
+                    "query": sql,
+                    "columns": columns,
+                    "rows": rows,
+                    "rowCount": len(rows),
+                    "scriptStatementCount": stmt_count,
+                    "lastStatementType": last_type,
+                    "returnsRows": len(columns) > 0,
+                },
+            ),
+            query_sql_render,
+        )
     except Exception as e:
-        app.output(CommandResult(
-            process_name=process_name or "not-specified", trace_path=app.trace, success=False,
-            error=ErrorInfo("QUERY_FAILED", str(e)),
-            result={"query": sql},
-        ), query_sql_render)
+        app.output(
+            CommandResult(
+                process_name=process_name or "not-specified",
+                trace_path=app.trace,
+                success=False,
+                error=ErrorInfo("QUERY_FAILED", str(e)),
+                result={"query": sql},
+            ),
+            query_sql_render,
+        )
 
 
 @query.command("find-slices")
@@ -134,6 +171,7 @@ def query_sql(ctx: click.Context, sql_query: str | None, sql_file: str | None) -
 def find_slices(ctx: click.Context, pattern: str, match_mode: str, limit: str) -> None:
     """Search slices by pattern"""
     from perfetto_cli.cli import require_trace, AppContext
+
     app: AppContext = ctx.find_object(AppContext)  # type: ignore[assignment]
     tp = require_trace(app)
     process_name = app.process
@@ -147,7 +185,11 @@ def find_slices(ctx: click.Context, pattern: str, match_mode: str, limit: str) -
     else:
         name_filter = f"UPPER(s.name) LIKE UPPER('%{safe_pattern}%')"
 
-    proc_filter = f"AND UPPER(p.name) LIKE UPPER('%{(process_name or '').replace(chr(39), chr(39)*2)}%')" if process_name else ""
+    proc_filter = (
+        f"AND UPPER(p.name) LIKE UPPER('%{(process_name or '').replace(chr(39), chr(39) * 2)}%')"
+        if process_name
+        else ""
+    )
 
     base_cte = f"""
         WITH slice_rows AS (
@@ -171,13 +213,25 @@ def find_slices(ctx: click.Context, pattern: str, match_mode: str, limit: str) -
                    AVG(dur) AS avg_dur_ns, MAX(dur) AS max_dur_ns
             FROM slice_rows GROUP BY slice_name ORDER BY total_count DESC"""
         rows = tp.query(agg_sql)
-        aggregates = [{
-            "name": r.get("name"), "count": r.get("total_count"),
-            "minMs": (r["min_dur_ns"] / 1e6) if r.get("min_dur_ns") is not None else None,
-            "avgMs": (r["avg_dur_ns"] / 1e6) if r.get("avg_dur_ns") is not None else None,
-            "maxMs": (r["max_dur_ns"] / 1e6) if r.get("max_dur_ns") is not None else None,
-            "p50Ms": None, "p90Ms": None, "p99Ms": None,
-        } for r in rows]
+        aggregates = [
+            {
+                "name": r.get("name"),
+                "count": r.get("total_count"),
+                "minMs": (r["min_dur_ns"] / 1e6)
+                if r.get("min_dur_ns") is not None
+                else None,
+                "avgMs": (r["avg_dur_ns"] / 1e6)
+                if r.get("avg_dur_ns") is not None
+                else None,
+                "maxMs": (r["max_dur_ns"] / 1e6)
+                if r.get("max_dur_ns") is not None
+                else None,
+                "p50Ms": None,
+                "p90Ms": None,
+                "p99Ms": None,
+            }
+            for r in rows
+        ]
     except Exception as e:
         notes.append(f"Aggregate query failed: {e}")
 
@@ -192,11 +246,25 @@ def find_slices(ctx: click.Context, pattern: str, match_mode: str, limit: str) -
     except Exception as e:
         notes.append(f"Examples query failed: {e}")
 
-    app.output(CommandResult(
-        process_name=process_name or "not-specified", trace_path=app.trace, success=True,
-        result={"matchMode": match_mode, "filters": {"processName": process_name, "pattern": pattern, "limit": lim},
-                "aggregates": aggregates, "examples": examples, "notes": notes},
-    ), find_slices_render)
+    app.output(
+        CommandResult(
+            process_name=process_name or "not-specified",
+            trace_path=app.trace,
+            success=True,
+            result={
+                "matchMode": match_mode,
+                "filters": {
+                    "processName": process_name,
+                    "pattern": pattern,
+                    "limit": lim,
+                },
+                "aggregates": aggregates,
+                "examples": examples,
+                "notes": notes,
+            },
+        ),
+        find_slices_render,
+    )
 
 
 @query.command("slice-info")
@@ -205,6 +273,7 @@ def find_slices(ctx: click.Context, pattern: str, match_mode: str, limit: str) -
 def slice_info(ctx: click.Context, name: str) -> None:
     """Get slice detailed info"""
     from perfetto_cli.cli import require_trace, AppContext
+
     app: AppContext = ctx.find_object(AppContext)  # type: ignore[assignment]
     tp = require_trace(app)
     process_name = app.process
@@ -225,9 +294,19 @@ def slice_info(ctx: click.Context, name: str) -> None:
             min_ms = r["min_dur_ns"] / 1e6 if r.get("min_dur_ns") is not None else None
             avg_ms = r["avg_dur_ns"] / 1e6 if r.get("avg_dur_ns") is not None else None
             max_ms = r["max_dur_ns"] / 1e6 if r.get("max_dur_ns") is not None else None
-            earliest_ms = r["earliest_ts_ns"] / 1e6 if r.get("earliest_ts_ns") is not None else None
-            latest_ms = r["latest_ts_ns"] / 1e6 if r.get("latest_ts_ns") is not None else None
-            span_ms = (latest_ms - earliest_ms) if earliest_ms is not None and latest_ms is not None else None
+            earliest_ms = (
+                r["earliest_ts_ns"] / 1e6
+                if r.get("earliest_ts_ns") is not None
+                else None
+            )
+            latest_ms = (
+                r["latest_ts_ns"] / 1e6 if r.get("latest_ts_ns") is not None else None
+            )
+            span_ms = (
+                (latest_ms - earliest_ms)
+                if earliest_ms is not None and latest_ms is not None
+                else None
+            )
     except Exception:
         pass
 
@@ -259,16 +338,27 @@ def slice_info(ctx: click.Context, name: str) -> None:
     except Exception:
         pass
 
-    app.output(CommandResult(
-        process_name=process_name or "not-specified", trace_path=app.trace, success=True,
-        result={
-            "sliceName": name, "totalCount": total_count,
-            "durationSummary": {"minMs": min_ms, "avgMs": avg_ms, "maxMs": max_ms},
-            "timeBounds": {
-                "earliestTsMs": math.floor(earliest_ms) if earliest_ms is not None else None,
-                "latestTsMs": math.floor(latest_ms) if latest_ms is not None else None,
-                "spanMs": span_ms,
+    app.output(
+        CommandResult(
+            process_name=process_name or "not-specified",
+            trace_path=app.trace,
+            success=True,
+            result={
+                "sliceName": name,
+                "totalCount": total_count,
+                "durationSummary": {"minMs": min_ms, "avgMs": avg_ms, "maxMs": max_ms},
+                "timeBounds": {
+                    "earliestTsMs": math.floor(earliest_ms)
+                    if earliest_ms is not None
+                    else None,
+                    "latestTsMs": math.floor(latest_ms)
+                    if latest_ms is not None
+                    else None,
+                    "spanMs": span_ms,
+                },
+                "examples": examples,
+                "otherSlices": other_slices,
             },
-            "examples": examples, "otherSlices": other_slices,
-        },
-    ), slice_info_render)
+        ),
+        slice_info_render,
+    )

@@ -12,9 +12,13 @@ def _binder_profile_text(result: dict) -> str:
     lines = [f"Binder Transactions: {result.get('totalCount')}"]
     for t in txns[:15]:
         if t.get("txn_count") is not None:
-            lines.append(f"  {t.get('aidl_name') or t.get('server_process')}: {t.get('txn_count')} txns, avg {(t.get('avg_client_latency_ms') or 0):.1f}ms")
+            lines.append(
+                f"  {t.get('aidl_name') or t.get('server_process')}: {t.get('txn_count')} txns, avg {(t.get('avg_client_latency_ms') or 0):.1f}ms"
+            )
         else:
-            lines.append(f"  [{t.get('latency_severity')}] {t.get('aidl_name', 'N/A')} → {t.get('server_process')}: {(t.get('client_latency_ms') or 0):.1f}ms")
+            lines.append(
+                f"  [{t.get('latency_severity')}] {t.get('aidl_name', 'N/A')} → {t.get('server_process')}: {(t.get('client_latency_ms') or 0):.1f}ms"
+            )
     return "\n".join(lines)
 
 
@@ -33,13 +37,25 @@ binder_profile_render = RenderConfig(
 
 def _handle_binder_error(app: object, process_name: str, e: Exception) -> None:
     msg = str(e)
-    if "android_binder_txns" in msg or "android.binder" in msg or "no such" in msg.lower():
-        app.output(CommandResult(  # type: ignore[attr-defined]
-            process_name=process_name, trace_path=app.trace,  # type: ignore[attr-defined]
-            success=False,
-            error=ErrorInfo("BINDER_DATA_UNAVAILABLE", "Binder data not available in this trace.", msg),
-            result={},
-        ), binder_profile_render)
+    if (
+        "android_binder_txns" in msg
+        or "android.binder" in msg
+        or "no such" in msg.lower()
+    ):
+        app.output(
+            CommandResult(  # type: ignore[attr-defined]
+                process_name=process_name,
+                trace_path=app.trace,  # type: ignore[attr-defined]
+                success=False,
+                error=ErrorInfo(
+                    "BINDER_DATA_UNAVAILABLE",
+                    "Binder data not available in this trace.",
+                    msg,
+                ),
+                result={},
+            ),
+            binder_profile_render,
+        )
     else:
         raise e
 
@@ -56,6 +72,7 @@ def binder() -> None:
 def binder_profile(ctx: click.Context, min_latency: str, group_by: str | None) -> None:
     """Binder transaction profiling"""
     from perfetto_cli.cli import require_trace, require_process, AppContext
+
     app: AppContext = ctx.find_object(AppContext)  # type: ignore[assignment]
     tp = require_trace(app)
     process_name = require_process(app)
@@ -81,10 +98,23 @@ def binder_profile(ctx: click.Context, min_latency: str, group_by: str | None) -
         """
         try:
             rows = tp.query(sql)
-            app.output(CommandResult(
-                process_name=process_name, trace_path=app.trace, success=True,
-                result={"totalCount": len(rows), "aggregates": rows, "filters": {"process_filter": process_name, "min_latency_ms": min_lat_ms, "group_by": "aidl"}},
-            ), binder_profile_render)
+            app.output(
+                CommandResult(
+                    process_name=process_name,
+                    trace_path=app.trace,
+                    success=True,
+                    result={
+                        "totalCount": len(rows),
+                        "aggregates": rows,
+                        "filters": {
+                            "process_filter": process_name,
+                            "min_latency_ms": min_lat_ms,
+                            "group_by": "aidl",
+                        },
+                    },
+                ),
+                binder_profile_render,
+            )
         except Exception as e:
             _handle_binder_error(app, process_name, e)
 
@@ -106,10 +136,23 @@ def binder_profile(ctx: click.Context, min_latency: str, group_by: str | None) -
         """
         try:
             rows = tp.query(sql)
-            app.output(CommandResult(
-                process_name=process_name, trace_path=app.trace, success=True,
-                result={"totalCount": len(rows), "aggregates": rows, "filters": {"process_filter": process_name, "min_latency_ms": min_lat_ms, "group_by": "server_process"}},
-            ), binder_profile_render)
+            app.output(
+                CommandResult(
+                    process_name=process_name,
+                    trace_path=app.trace,
+                    success=True,
+                    result={
+                        "totalCount": len(rows),
+                        "aggregates": rows,
+                        "filters": {
+                            "process_filter": process_name,
+                            "min_latency_ms": min_lat_ms,
+                            "group_by": "server_process",
+                        },
+                    },
+                ),
+                binder_profile_render,
+            )
         except Exception as e:
             _handle_binder_error(app, process_name, e)
 
@@ -135,9 +178,22 @@ def binder_profile(ctx: click.Context, min_latency: str, group_by: str | None) -
         """
         try:
             rows = tp.query(sql)
-            app.output(CommandResult(
-                process_name=process_name, trace_path=app.trace, success=True,
-                result={"totalCount": len(rows), "transactions": rows, "filters": {"process_filter": process_name, "min_latency_ms": min_lat_ms, "group_by": None}},
-            ), binder_profile_render)
+            app.output(
+                CommandResult(
+                    process_name=process_name,
+                    trace_path=app.trace,
+                    success=True,
+                    result={
+                        "totalCount": len(rows),
+                        "transactions": rows,
+                        "filters": {
+                            "process_filter": process_name,
+                            "min_latency_ms": min_lat_ms,
+                            "group_by": None,
+                        },
+                    },
+                ),
+                binder_profile_render,
+            )
         except Exception as e:
             _handle_binder_error(app, process_name, e)

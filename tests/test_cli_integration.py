@@ -68,6 +68,11 @@ class TestCliErrorHandling:
         assert result.exit_code != 0
 
     def test_nonexistent_trace(self, runner):
-        result = runner.invoke(cli, ["-t", "/nonexistent/trace.perfetto", "anr", "detect"])
+        result = runner.invoke(
+            cli, ["-t", "/nonexistent/trace.perfetto", "anr", "detect"]
+        )
         assert result.exit_code != 0
-        assert "not found" in result.output.lower() or "not found" in (result.output + str(result.exception or "")).lower()
+        assert (
+            "not found" in result.output.lower()
+            or "not found" in (result.output + str(result.exception or "")).lower()
+        )

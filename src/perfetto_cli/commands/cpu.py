@@ -11,12 +11,16 @@ def _cpu_util_text(result: dict) -> str:
     threads = result.get("threads") or []
     lines = ["CPU Utilization"]
     if summary:
-        lines.append(f"  Total Runtime: {(summary.get('runtimeSecondsTotal') or 0):.2f}s")
+        lines.append(
+            f"  Total Runtime: {(summary.get('runtimeSecondsTotal') or 0):.2f}s"
+        )
         lines.append(f"  CPU of Trace:  {(summary.get('cpuPercentOfTrace') or 0):.1f}%")
         lines.append(f"  Threads:       {summary.get('threadsCount')}")
     for t in threads[:10]:
         main = " [main]" if t.get("isMainThread") else ""
-        lines.append(f"  {t.get('threadName')}{main}: {(t.get('cpuPercent') or 0):.1f}% ({(t.get('runtimeSeconds') or 0):.3f}s)")
+        lines.append(
+            f"  {t.get('threadName')}{main}: {(t.get('cpuPercent') or 0):.1f}% ({(t.get('runtimeSeconds') or 0):.3f}s)"
+        )
     return "\n".join(lines)
 
 
@@ -39,7 +43,9 @@ def _cpu_hotspots_text(result: dict) -> str:
     summary = result.get("summary") or {}
     lines = [f"Main Thread Hotspots: {summary.get('totalCount', len(hotspots))}"]
     for h in hotspots[:15]:
-        lines.append(f"  {(h.get('durMs') or 0):.1f}ms - {h.get('name')} [{h.get('category', 'N/A')}]")
+        lines.append(
+            f"  {(h.get('durMs') or 0):.1f}ms - {h.get('name')} [{h.get('category', 'N/A')}]"
+        )
     return "\n".join(lines)
 
 
@@ -64,7 +70,9 @@ cpu_contention_render = RenderConfig(
 )
 
 
-def _classify_severity(is_main: bool, max_ms: float, avg_ms: float, total_ms: float) -> str:
+def _classify_severity(
+    is_main: bool, max_ms: float, avg_ms: float, total_ms: float
+) -> str:
     if is_main and max_ms > 100:
         return "CRITICAL"
     if max_ms > 500 or total_ms > 1000:
@@ -81,11 +89,14 @@ def cpu() -> None:
 
 @cpu.command("utilization")
 @click.option("--group-by", default="thread", help="Group by: thread|process")
-@click.option("--include-frequency", is_flag=True, help="Include DVFS frequency analysis")
+@click.option(
+    "--include-frequency", is_flag=True, help="Include DVFS frequency analysis"
+)
 @click.pass_context
 def cpu_utilization(ctx: click.Context, group_by: str, include_frequency: bool) -> None:
     """Per-thread CPU utilization"""
     from perfetto_cli.cli import require_trace, require_process, AppContext
+
     app: AppContext = ctx.find_object(AppContext)  # type: ignore[assignment]
     tp = require_trace(app)
     process_name = require_process(app)
@@ -109,13 +120,18 @@ def cpu_utilization(ctx: click.Context, group_by: str, include_frequency: bool) 
     for r in rows:
         rt = r.get("total_runtime_ns") or 0
         total_runtime_ns += rt
-        threads.append({
-            "threadName": r.get("thread_name"), "isMainThread": bool(r.get("is_main_thread")),
-            "runtimeSeconds": rt / 1e9, "cpuPercent": r.get("cpu_percent") or 0,
-            "cpusUsed": r.get("cpus_used"), "scheduleCount": r.get("schedule_count"),
-            "avgSliceMs": (r.get("avg_slice_duration_ns") or 0) / 1e6,
-            "maxSliceMs": (r.get("max_slice_duration_ns") or 0) / 1e6,
-        })
+        threads.append(
+            {
+                "threadName": r.get("thread_name"),
+                "isMainThread": bool(r.get("is_main_thread")),
+                "runtimeSeconds": rt / 1e9,
+                "cpuPercent": r.get("cpu_percent") or 0,
+                "cpusUsed": r.get("cpus_used"),
+                "scheduleCount": r.get("schedule_count"),
+                "avgSliceMs": (r.get("avg_slice_duration_ns") or 0) / 1e6,
+                "maxSliceMs": (r.get("max_slice_duration_ns") or 0) / 1e6,
+            }
+        )
 
     frequency = None
     if include_frequency:
@@ -129,7 +145,18 @@ def cpu_utilization(ctx: click.Context, group_by: str, include_frequency: bool) 
             per_cpu = tp.query(dvfs_sql)
             if per_cpu:
                 avg_all = sum(r.get("avg_khz") or 0 for r in per_cpu) / len(per_cpu)
-                frequency = {"avgCpuFreqKHz": avg_all, "perCpu": [{"cpu": r.get("cpu"), "avgKHz": r.get("avg_khz"), "minKHz": r.get("min_khz"), "maxKHz": r.get("max_khz")} for r in per_cpu]}
+                frequency = {
+                    "avgCpuFreqKHz": avg_all,
+                    "perCpu": [
+                        {
+                            "cpu": r.get("cpu"),
+                            "avgKHz": r.get("avg_khz"),
+                            "minKHz": r.get("min_khz"),
+                            "maxKHz": r.get("max_khz"),
+                        }
+                        for r in per_cpu
+                    ],
+                }
         except Exception:
             try:
                 fb_sql = """
@@ -140,18 +167,40 @@ def cpu_utilization(ctx: click.Context, group_by: str, include_frequency: bool) 
                 per_cpu = tp.query(fb_sql)
                 if per_cpu:
                     avg_all = sum(r.get("avg_khz") or 0 for r in per_cpu) / len(per_cpu)
-                    frequency = {"avgCpuFreqKHz": avg_all, "perCpu": [{"cpu": r.get("cpu"), "avgKHz": r.get("avg_khz"), "minKHz": r.get("min_khz"), "maxKHz": r.get("max_khz")} for r in per_cpu]}
+                    frequency = {
+                        "avgCpuFreqKHz": avg_all,
+                        "perCpu": [
+                            {
+                                "cpu": r.get("cpu"),
+                                "avgKHz": r.get("avg_khz"),
+                                "minKHz": r.get("min_khz"),
+                                "maxKHz": r.get("max_khz"),
+                            }
+                            for r in per_cpu
+                        ],
+                    }
             except Exception:
                 pass
 
-    app.output(CommandResult(
-        process_name=process_name, trace_path=app.trace, success=True,
-        result={
-            "processName": process_name, "groupBy": group_by,
-            "summary": {"runtimeSecondsTotal": total_runtime_ns / 1e9, "cpuPercentOfTrace": sum(t["cpuPercent"] for t in threads), "threadsCount": len(threads)},
-            "threads": threads, "frequency": frequency,
-        },
-    ), cpu_util_render)
+    app.output(
+        CommandResult(
+            process_name=process_name,
+            trace_path=app.trace,
+            success=True,
+            result={
+                "processName": process_name,
+                "groupBy": group_by,
+                "summary": {
+                    "runtimeSecondsTotal": total_runtime_ns / 1e9,
+                    "cpuPercentOfTrace": sum(t["cpuPercent"] for t in threads),
+                    "threadsCount": len(threads),
+                },
+                "threads": threads,
+                "frequency": frequency,
+            },
+        ),
+        cpu_util_render,
+    )
 
 
 @cpu.command("hotspots")
@@ -159,9 +208,12 @@ def cpu_utilization(ctx: click.Context, group_by: str, include_frequency: bool) 
 @click.option("--time-range", default=None, help="Time range (ms)")
 @click.option("--min-duration", default=None, help="Min duration filter (ms)")
 @click.pass_context
-def cpu_hotspots(ctx: click.Context, limit: str, time_range: str | None, min_duration: str | None) -> None:
+def cpu_hotspots(
+    ctx: click.Context, limit: str, time_range: str | None, min_duration: str | None
+) -> None:
     """Main thread top-N hotspot slices"""
     from perfetto_cli.cli import require_trace, require_process, AppContext
+
     app: AppContext = ctx.find_object(AppContext)  # type: ignore[assignment]
     tp = require_trace(app)
     process_name = require_process(app)
@@ -185,27 +237,54 @@ def cpu_hotspots(ctx: click.Context, limit: str, time_range: str | None, min_dur
                CAST(s.dur / 1e6 AS REAL) AS dur_ms, th.name AS thread_name, th.tid, th.is_main_thread, p.name AS process_name, p.pid
         FROM slice s JOIN thread_track ttr ON s.track_id = ttr.id JOIN thread th ON ttr.utid = th.utid
         JOIN process p ON th.upid = p.upid LEFT JOIN track tr ON s.track_id = tr.id
-        WHERE {' AND '.join(where)} ORDER BY s.dur DESC LIMIT {lim};
+        WHERE {" AND ".join(where)} ORDER BY s.dur DESC LIMIT {lim};
     """
 
     rows = tp.query(sql)
-    hotspots = [{
-        "sliceId": r.get("slice_id"), "name": r.get("slice_name"), "category": r.get("category"), "depth": r.get("depth"),
-        "tsMs": r.get("ts_ms"), "endTsMs": r.get("end_ts_ms"), "durMs": r.get("dur_ms"),
-        "threadName": r.get("thread_name"), "tid": r.get("tid"), "isMainThread": bool(r.get("is_main_thread")),
-        "processName": r.get("process_name"), "pid": r.get("pid"),
-    } for r in rows]
+    hotspots = [
+        {
+            "sliceId": r.get("slice_id"),
+            "name": r.get("slice_name"),
+            "category": r.get("category"),
+            "depth": r.get("depth"),
+            "tsMs": r.get("ts_ms"),
+            "endTsMs": r.get("end_ts_ms"),
+            "durMs": r.get("dur_ms"),
+            "threadName": r.get("thread_name"),
+            "tid": r.get("tid"),
+            "isMainThread": bool(r.get("is_main_thread")),
+            "processName": r.get("process_name"),
+            "pid": r.get("pid"),
+        }
+        for r in rows
+    ]
 
     max_dur = max((h.get("durMs") or 0 for h in hotspots), default=0)
-    avg_dur = sum(h.get("durMs") or 0 for h in hotspots) / len(hotspots) if hotspots else 0
+    avg_dur = (
+        sum(h.get("durMs") or 0 for h in hotspots) / len(hotspots) if hotspots else 0
+    )
 
-    app.output(CommandResult(
-        process_name=process_name, trace_path=app.trace, success=True,
-        result={
-            "filters": {"processName": process_name, "limit": lim, "minDurationMs": float(min_duration) if min_duration else None},
-            "hotspots": hotspots, "summary": {"totalCount": len(hotspots), "maxDurMs": max_dur, "avgDurMs": avg_dur},
-        },
-    ), cpu_hotspots_render)
+    app.output(
+        CommandResult(
+            process_name=process_name,
+            trace_path=app.trace,
+            success=True,
+            result={
+                "filters": {
+                    "processName": process_name,
+                    "limit": lim,
+                    "minDurationMs": float(min_duration) if min_duration else None,
+                },
+                "hotspots": hotspots,
+                "summary": {
+                    "totalCount": len(hotspots),
+                    "maxDurMs": max_dur,
+                    "avgDurMs": avg_dur,
+                },
+            },
+        ),
+        cpu_hotspots_render,
+    )
 
 
 @cpu.command("contention")
@@ -215,6 +294,7 @@ def cpu_hotspots(ctx: click.Context, limit: str, time_range: str | None, min_dur
 def cpu_contention(ctx: click.Context, time_range: str | None, min_block: str) -> None:
     """Thread contention analysis"""
     from perfetto_cli.cli import require_trace, require_process, AppContext
+
     app: AppContext = ctx.find_object(AppContext)  # type: ignore[assignment]
     tp = require_trace(app)
     process_name = require_process(app)
@@ -231,7 +311,7 @@ def cpu_contention(ctx: click.Context, time_range: str | None, min_block: str) -
 
     primary_sql = f"""
         INCLUDE PERFETTO MODULE android.monitor_contention;
-        WITH events AS (SELECT * FROM android_monitor_contention WHERE {' AND '.join(where)}),
+        WITH events AS (SELECT * FROM android_monitor_contention WHERE {" AND ".join(where)}),
         agg AS (
           SELECT blocked_thread_name, blocking_thread_name, short_blocking_method_name,
                  COUNT(*) as contention_count, SUM(dur)/1e6 as total_blocked_ms,
@@ -252,13 +332,25 @@ def cpu_contention(ctx: click.Context, time_range: str | None, min_block: str) -
         contentions = []
         for r in rows:
             is_main = "main" in (r.get("blocked_thread_name") or "").lower()
-            contentions.append({
-                **r, "blocked_is_main_thread": is_main,
-                "severity": _classify_severity(is_main, r.get("max_blocked_ms") or 0, r.get("avg_blocked_ms") or 0, r.get("total_blocked_ms") or 0),
-            })
+            contentions.append(
+                {
+                    **r,
+                    "blocked_is_main_thread": is_main,
+                    "severity": _classify_severity(
+                        is_main,
+                        r.get("max_blocked_ms") or 0,
+                        r.get("avg_blocked_ms") or 0,
+                        r.get("total_blocked_ms") or 0,
+                    ),
+                }
+            )
     except Exception as e:
         msg = str(e)
-        if "android_monitor_contention" in msg or "android.monitor_contention" in msg or "no such" in msg.lower():
+        if (
+            "android_monitor_contention" in msg
+            or "android.monitor_contention" in msg
+            or "no such" in msg.lower()
+        ):
             source = "scheduler_inferred"
             time_filter = ""
             if time_range:
@@ -283,17 +375,40 @@ def cpu_contention(ctx: click.Context, time_range: str | None, min_block: str) -
             contentions = []
             for r in rows:
                 is_main = bool(r.get("blocked_is_main_thread"))
-                contentions.append({
-                    "blocked_thread_name": r.get("blocked_thread_name"), "blocking_thread_name": r.get("waker_thread_name"),
-                    "short_blocking_method_name": None, "contention_count": r.get("blocked_events"),
-                    "total_blocked_ms": r.get("total_blocked_ms"), "avg_blocked_ms": r.get("avg_blocked_ms"), "max_blocked_ms": r.get("max_blocked_ms"),
-                    "total_waiters": None, "max_concurrent_waiters": None, "blocked_is_main_thread": is_main,
-                    "severity": _classify_severity(is_main, r.get("max_blocked_ms") or 0, r.get("avg_blocked_ms") or 0, r.get("total_blocked_ms") or 0),
-                })
+                contentions.append(
+                    {
+                        "blocked_thread_name": r.get("blocked_thread_name"),
+                        "blocking_thread_name": r.get("waker_thread_name"),
+                        "short_blocking_method_name": None,
+                        "contention_count": r.get("blocked_events"),
+                        "total_blocked_ms": r.get("total_blocked_ms"),
+                        "avg_blocked_ms": r.get("avg_blocked_ms"),
+                        "max_blocked_ms": r.get("max_blocked_ms"),
+                        "total_waiters": None,
+                        "max_concurrent_waiters": None,
+                        "blocked_is_main_thread": is_main,
+                        "severity": _classify_severity(
+                            is_main,
+                            r.get("max_blocked_ms") or 0,
+                            r.get("avg_blocked_ms") or 0,
+                            r.get("total_blocked_ms") or 0,
+                        ),
+                    }
+                )
         else:
             raise
 
-    app.output(CommandResult(
-        process_name=process_name, trace_path=app.trace, success=True,
-        result={"totalCount": len(contentions), "contentions": contentions, "filters": {"process_name": process_name}, "analysisSource": source},
-    ), cpu_contention_render)
+    app.output(
+        CommandResult(
+            process_name=process_name,
+            trace_path=app.trace,
+            success=True,
+            result={
+                "totalCount": len(contentions),
+                "contentions": contentions,
+                "filters": {"process_name": process_name},
+                "analysisSource": source,
+            },
+        ),
+        cpu_contention_render,
+    )

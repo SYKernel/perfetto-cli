@@ -97,7 +97,10 @@ def is_valid_perfetto_sql(
 
     byte_length = len(sql.encode("utf-8"))
     if byte_length > _max_size:
-        return False, f"SQL size ({byte_length} bytes) exceeds maximum allowed size ({_max_size} bytes)"
+        return (
+            False,
+            f"SQL size ({byte_length} bytes) exceeds maximum allowed size ({_max_size} bytes)",
+        )
 
     stmts = split_statements(sql)
     if len(stmts) > _max_stmts:
@@ -193,7 +196,11 @@ def _has_top_level_limit(sql: str) -> bool:
             if slice_ == "LIMIT":
                 before = sql[i - 1] if i > 0 else " "
                 after = sql[i + 5] if i + 5 < len(sql) else " "
-                if not before.isalnum() and before != "_" and (after.isspace() or after.isdigit()):
+                if (
+                    not before.isalnum()
+                    and before != "_"
+                    and (after.isspace() or after.isdigit())
+                ):
                     return True
         i += 1
 

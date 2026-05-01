@@ -12,13 +12,23 @@ def _memory_leak_text(result: dict) -> str:
     if growth:
         avg_r = growth.get("avgGrowthRateMbPerMin")
         max_r = growth.get("maxGrowthRateMbPerMin")
-        lines.append(f"  Avg Growth Rate:    {avg_r:.2f} MB/min" if avg_r is not None else "  Avg Growth Rate:    N/A")
-        lines.append(f"  Max Growth Rate:    {max_r:.2f} MB/min" if max_r is not None else "  Max Growth Rate:    N/A")
+        lines.append(
+            f"  Avg Growth Rate:    {avg_r:.2f} MB/min"
+            if avg_r is not None
+            else "  Avg Growth Rate:    N/A"
+        )
+        lines.append(
+            f"  Max Growth Rate:    {max_r:.2f} MB/min"
+            if max_r is not None
+            else "  Max Growth Rate:    N/A"
+        )
         lines.append(f"  Leak Indicators:    {growth.get('leakIndicatorCount')}")
     if classes:
         lines.append("  Suspicious Classes:")
         for c in classes[:10]:
-            lines.append(f"    {c.get('type_name')}: {(c.get('dominated_size_mb') or 0):.1f}MB ({c.get('obj_count')} objs)")
+            lines.append(
+                f"    {c.get('type_name')}: {(c.get('dominated_size_mb') or 0):.1f}MB ({c.get('obj_count')} objs)"
+            )
     return "\n".join(lines)
 
 
@@ -31,7 +41,9 @@ def _memory_heap_text(result: dict) -> str:
         return "No heap graph data available."
     lines = ["Heap Dominator Tree Analysis"]
     for c in classes:
-        lines.append(f"  [{c.get('memory_impact')}] {c.get('display_name')}: {(c.get('total_size_mb') or 0):.1f}MB ({c.get('instance_count')} instances)")
+        lines.append(
+            f"  [{c.get('memory_impact')}] {c.get('display_name')}: {(c.get('total_size_mb') or 0):.1f}MB ({c.get('instance_count')} instances)"
+        )
     return "\n".join(lines)
 
 
@@ -58,6 +70,7 @@ def memory() -> None:
 def memory_leak(ctx: click.Context, growth_threshold: str, duration: str) -> None:
     """Detect memory leak patterns"""
     from perfetto_cli.cli import require_trace, require_process, AppContext
+
     app: AppContext = ctx.find_object(AppContext)  # type: ignore[assignment]
     tp = require_trace(app)
     process_name = require_process(app)
@@ -66,7 +79,12 @@ def memory_leak(ctx: click.Context, growth_threshold: str, duration: str) -> Non
     duration_ms = float(duration)
     notes: list[str] = []
 
-    growth_summary: dict = {"avgGrowthRateMbPerMin": None, "maxGrowthRateMbPerMin": None, "sampleCount": 0, "leakIndicatorCount": 0}
+    growth_summary: dict = {
+        "avgGrowthRateMbPerMin": None,
+        "maxGrowthRateMbPerMin": None,
+        "sampleCount": 0,
+        "leakIndicatorCount": 0,
+    }
     try:
         sql = f"""
             WITH memory_snapshots AS (
@@ -90,8 +108,10 @@ def memory_leak(ctx: click.Context, growth_threshold: str, duration: str) -> Non
         if rows:
             r = rows[0]
             growth_summary = {
-                "avgGrowthRateMbPerMin": r.get("avg_growth_rate"), "maxGrowthRateMbPerMin": r.get("max_growth_rate"),
-                "sampleCount": r.get("sample_count") or 0, "leakIndicatorCount": r.get("leak_indicator_count") or 0,
+                "avgGrowthRateMbPerMin": r.get("avg_growth_rate"),
+                "maxGrowthRateMbPerMin": r.get("max_growth_rate"),
+                "sampleCount": r.get("sample_count") or 0,
+                "leakIndicatorCount": r.get("leak_indicator_count") or 0,
             }
         else:
             notes.append("No mem.rss samples found")
@@ -112,15 +132,30 @@ def memory_leak(ctx: click.Context, growth_threshold: str, duration: str) -> Non
     except Exception as e:
         msg = str(e)
         if "android_heap_graph" in msg or "no such" in msg.lower():
-            notes.append("suspiciousClasses unavailable (heap graph module not present)")
+            notes.append(
+                "suspiciousClasses unavailable (heap graph module not present)"
+            )
         else:
             notes.append(f"suspiciousClasses error: {e}")
 
-    app.output(CommandResult(
-        process_name=process_name, trace_path=app.trace, success=True,
-        result={"growth": growth_summary, "suspiciousClasses": suspicious_classes,
-                "filters": {"process_name": process_name, "growth_threshold_mb_per_min": threshold, "analysis_duration_ms": duration_ms}, "notes": notes},
-    ), memory_leak_render)
+    app.output(
+        CommandResult(
+            process_name=process_name,
+            trace_path=app.trace,
+            success=True,
+            result={
+                "growth": growth_summary,
+                "suspiciousClasses": suspicious_classes,
+                "filters": {
+                    "process_name": process_name,
+                    "growth_threshold_mb_per_min": threshold,
+                    "analysis_duration_ms": duration_ms,
+                },
+                "notes": notes,
+            },
+        ),
+        memory_leak_render,
+    )
 
 
 @memory.command("heap")
@@ -129,6 +164,7 @@ def memory_leak(ctx: click.Context, growth_threshold: str, duration: str) -> Non
 def memory_heap(ctx: click.Context, max_classes: str) -> None:
     """Heap dominator tree analysis"""
     from perfetto_cli.cli import require_trace, require_process, AppContext
+
     app: AppContext = ctx.find_object(AppContext)  # type: ignore[assignment]
     tp = require_trace(app)
     process_name = require_process(app)
@@ -185,16 +221,37 @@ def memory_heap(ctx: click.Context, max_classes: str) -> None:
     except Exception:
         try:
             classes = tp.query(fallback_sql)
-            notes.append("Reduced columns: native_size/reachability/root_distance unavailable")
+            notes.append(
+                "Reduced columns: native_size/reachability/root_distance unavailable"
+            )
         except Exception as e2:
-            app.output(CommandResult(
-                process_name=process_name, trace_path=app.trace, success=False,
-                error=ErrorInfo("HEAP_GRAPH_UNAVAILABLE", "Heap graph data not available.", str(e2)),
-                result={},
-            ), memory_heap_render)
+            app.output(
+                CommandResult(
+                    process_name=process_name,
+                    trace_path=app.trace,
+                    success=False,
+                    error=ErrorInfo(
+                        "HEAP_GRAPH_UNAVAILABLE",
+                        "Heap graph data not available.",
+                        str(e2),
+                    ),
+                    result={},
+                ),
+                memory_heap_render,
+            )
             return
 
-    app.output(CommandResult(
-        process_name=process_name, trace_path=app.trace, success=True,
-        result={"totalCount": len(classes), "classes": classes, "filters": {"process_name": process_name, "max_classes": limit}, "notes": notes},
-    ), memory_heap_render)
+    app.output(
+        CommandResult(
+            process_name=process_name,
+            trace_path=app.trace,
+            success=True,
+            result={
+                "totalCount": len(classes),
+                "classes": classes,
+                "filters": {"process_name": process_name, "max_classes": limit},
+                "notes": notes,
+            },
+        ),
+        memory_heap_render,
+    )
