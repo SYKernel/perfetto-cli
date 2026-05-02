@@ -6,7 +6,15 @@ from dataclasses import dataclass
 from pathlib import Path
 
 
-TOOL_NAMES: list[str] = ["claude", "cursor", "codex", "gemini", "opencode", "openclaw", "hermes"]
+TOOL_NAMES: list[str] = [
+    "claude",
+    "cursor",
+    "codex",
+    "gemini",
+    "opencode",
+    "openclaw",
+    "hermes",
+]
 
 TOOLS: dict[str, Path] = {name: Path.home() / f".{name}" for name in TOOL_NAMES}
 
@@ -42,7 +50,9 @@ def discover_skills(project_root: Path) -> list[SkillInfo]:
         if not skill_file.exists():
             continue
         name, description = _parse_frontmatter(skill_file)
-        skills.append(SkillInfo(name=name or entry.name, description=description, path=entry))
+        skills.append(
+            SkillInfo(name=name or entry.name, description=description, path=entry)
+        )
     return skills
 
 
@@ -50,7 +60,9 @@ def detect_tools() -> list[str]:
     return [name for name, base_dir in TOOLS.items() if base_dir.is_dir()]
 
 
-def _resolve_tool_skills_dir(tool: str, scope: str, project_dir: Path | None = None) -> Path:
+def _resolve_tool_skills_dir(
+    tool: str, scope: str, project_dir: Path | None = None
+) -> Path:
     if scope == "project":
         if project_dir is None:
             project_dir = Path.cwd()
@@ -58,7 +70,9 @@ def _resolve_tool_skills_dir(tool: str, scope: str, project_dir: Path | None = N
     return TOOLS[tool] / "skills"
 
 
-def get_install_status(skill_name: str, tool: str, scope: str = "global", project_dir: Path | None = None) -> bool:
+def get_install_status(
+    skill_name: str, tool: str, scope: str = "global", project_dir: Path | None = None
+) -> bool:
     target = _resolve_tool_skills_dir(tool, scope, project_dir) / skill_name
     return target.exists() or target.is_symlink()
 

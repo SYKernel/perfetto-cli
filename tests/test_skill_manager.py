@@ -73,8 +73,11 @@ class TestDiscoverSkills:
 
 
 class TestInstallSkill:
-    def test_install_creates_symlink(self, project_dir: Path, tool_dir: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    def test_install_creates_symlink(
+        self, project_dir: Path, tool_dir: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
         import perfetto_cli.core.skill_manager as sm
+
         monkeypatch.setitem(sm.TOOLS, "test_tool", tool_dir)
 
         skill_path = project_dir / "skills" / "my-skill"
@@ -85,8 +88,11 @@ class TestInstallSkill:
         assert target.is_symlink()
         assert target.resolve() == skill_path.resolve()
 
-    def test_install_copy_mode(self, project_dir: Path, tool_dir: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    def test_install_copy_mode(
+        self, project_dir: Path, tool_dir: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
         import perfetto_cli.core.skill_manager as sm
+
         monkeypatch.setitem(sm.TOOLS, "test_tool", tool_dir)
 
         skill_path = project_dir / "skills" / "my-skill"
@@ -98,8 +104,11 @@ class TestInstallSkill:
         assert not target.is_symlink()
         assert (target / "SKILL.md").exists()
 
-    def test_install_already_exists(self, project_dir: Path, tool_dir: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    def test_install_already_exists(
+        self, project_dir: Path, tool_dir: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
         import perfetto_cli.core.skill_manager as sm
+
         monkeypatch.setitem(sm.TOOLS, "test_tool", tool_dir)
 
         skill_path = project_dir / "skills" / "my-skill"
@@ -107,8 +116,11 @@ class TestInstallSkill:
         result = install_skill(skill_path, "test_tool")
         assert result == "already_installed"
 
-    def test_install_force_overwrites(self, project_dir: Path, tool_dir: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    def test_install_force_overwrites(
+        self, project_dir: Path, tool_dir: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
         import perfetto_cli.core.skill_manager as sm
+
         monkeypatch.setitem(sm.TOOLS, "test_tool", tool_dir)
 
         skill_path = project_dir / "skills" / "my-skill"
@@ -118,8 +130,11 @@ class TestInstallSkill:
 
 
 class TestUninstallSkill:
-    def test_uninstall_removes_symlink(self, project_dir: Path, tool_dir: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    def test_uninstall_removes_symlink(
+        self, project_dir: Path, tool_dir: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
         import perfetto_cli.core.skill_manager as sm
+
         monkeypatch.setitem(sm.TOOLS, "test_tool", tool_dir)
 
         skill_path = project_dir / "skills" / "my-skill"
@@ -128,15 +143,21 @@ class TestUninstallSkill:
         assert result == "ok"
         assert not (tool_dir / "skills" / "my-skill").exists()
 
-    def test_uninstall_not_installed(self, tool_dir: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    def test_uninstall_not_installed(
+        self, tool_dir: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
         import perfetto_cli.core.skill_manager as sm
+
         monkeypatch.setitem(sm.TOOLS, "test_tool", tool_dir)
 
         result = uninstall_skill("nonexistent", "test_tool")
         assert result == "not_installed"
 
-    def test_uninstall_removes_directory(self, project_dir: Path, tool_dir: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    def test_uninstall_removes_directory(
+        self, project_dir: Path, tool_dir: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
         import perfetto_cli.core.skill_manager as sm
+
         monkeypatch.setitem(sm.TOOLS, "test_tool", tool_dir)
 
         skill_path = project_dir / "skills" / "my-skill"

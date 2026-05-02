@@ -50,12 +50,18 @@ def _resolve_skill(skills: list[SkillInfo], name: str) -> SkillInfo | None:
 def _select_skills_interactive(skills: list[SkillInfo]) -> list[SkillInfo]:
     click.echo("\nAvailable skills:")
     for i, skill in enumerate(skills, 1):
-        desc = skill.description[:50] + "..." if len(skill.description) > 50 else skill.description
+        desc = (
+            skill.description[:50] + "..."
+            if len(skill.description) > 50
+            else skill.description
+        )
         click.echo(f"  [{i}] {skill.path.name} — {desc}")
     click.echo("  [a] All skills")
     click.echo()
 
-    selection = click.prompt("Select skills to install (comma-separated numbers, or 'a' for all)")
+    selection = click.prompt(
+        "Select skills to install (comma-separated numbers, or 'a' for all)"
+    )
     if selection.strip().lower() == "a":
         return skills
 
@@ -102,7 +108,9 @@ def _select_scope_interactive() -> str:
     click.echo("  [2] project — Install to ./<tool>/skills/ (current project only)")
     click.echo()
 
-    selection = click.prompt("Select scope", type=click.Choice(["1", "2", "global", "project"]), default="1")
+    selection = click.prompt(
+        "Select scope", type=click.Choice(["1", "2", "global", "project"]), default="1"
+    )
     if selection in ("1", "global"):
         return "global"
     return "project"
@@ -128,14 +136,20 @@ def list_skills() -> None:
     for skill in skills_list:
         console.print(f"\n[bold]Skill:[/bold] {skill.name}")
         if skill.description:
-            desc = skill.description[:80] + "..." if len(skill.description) > 80 else skill.description
+            desc = (
+                skill.description[:80] + "..."
+                if len(skill.description) > 80
+                else skill.description
+            )
             console.print(f"[dim]Description:[/dim] {desc}")
         console.print("[dim]Status (global):[/dim]")
 
         for tool in sorted(tools):
             installed = get_install_status(skill.path.name, tool, scope="global")
             if installed:
-                console.print(f"  [green]✓[/green] {tool:<10} ~/.{tool}/skills/{skill.path.name}")
+                console.print(
+                    f"  [green]✓[/green] {tool:<10} ~/.{tool}/skills/{skill.path.name}"
+                )
             else:
                 console.print(f"  [red]✗[/red] {tool:<10} (not installed)")
 
@@ -146,13 +160,18 @@ def list_skills() -> None:
         # Show project-level status
         project_dir = Path.cwd()
         project_installed = [
-            tool for tool in sorted(tools)
-            if get_install_status(skill.path.name, tool, scope="project", project_dir=project_dir)
+            tool
+            for tool in sorted(tools)
+            if get_install_status(
+                skill.path.name, tool, scope="project", project_dir=project_dir
+            )
         ]
         if project_installed:
             console.print("[dim]Status (project):[/dim]")
             for tool in project_installed:
-                console.print(f"  [green]✓[/green] {tool:<10} .{tool}/skills/{skill.path.name}")
+                console.print(
+                    f"  [green]✓[/green] {tool:<10} .{tool}/skills/{skill.path.name}"
+                )
 
     console.print()
 
@@ -190,7 +209,10 @@ def install(
         skill = _resolve_skill(skills_list, name)
         if skill is None:
             click.echo(f"Error: Skill '{name}' not found", err=True)
-            click.echo(f"Available skills: {', '.join(s.path.name for s in skills_list)}", err=True)
+            click.echo(
+                f"Available skills: {', '.join(s.path.name for s in skills_list)}",
+                err=True,
+            )
             sys.exit(ExitCode.USER_ERROR)
         to_install = [skill]
     else:
@@ -204,7 +226,9 @@ def install(
     if target:
         selected_tools = _parse_target(target, tools)
     else:
-        selected_tools = _select_tools_interactive(tools, "Select targets (comma-separated numbers, or 'all')")
+        selected_tools = _select_tools_interactive(
+            tools, "Select targets (comma-separated numbers, or 'all')"
+        )
 
     if not selected_tools:
         click.echo("Error: No valid tools selected", err=True)
@@ -216,16 +240,31 @@ def install(
     for skill in to_install:
         console.print(f"\nInstalling [bold]{skill.path.name}[/bold] ({scope_label})...")
         for tool in selected_tools:
-            result = install_skill(skill.path, tool, force=force, copy=copy, scope=scope, project_dir=project_dir)
+            result = install_skill(
+                skill.path,
+                tool,
+                force=force,
+                copy=copy,
+                scope=scope,
+                project_dir=project_dir,
+            )
             if result == "ok":
                 if scope == "project":
-                    console.print(f"  [green]✓[/green] {tool}  → .{tool}/skills/{skill.path.name}")
+                    console.print(
+                        f"  [green]✓[/green] {tool}  → .{tool}/skills/{skill.path.name}"
+                    )
                 else:
-                    console.print(f"  [green]✓[/green] {tool}  → ~/.{tool}/skills/{skill.path.name}")
+                    console.print(
+                        f"  [green]✓[/green] {tool}  → ~/.{tool}/skills/{skill.path.name}"
+                    )
             elif result == "already_installed":
-                console.print(f"  [yellow]–[/yellow] {tool} (already installed, use --force to overwrite)")
+                console.print(
+                    f"  [yellow]–[/yellow] {tool} (already installed, use --force to overwrite)"
+                )
 
-    console.print(f"\n[green]Done![/green] Installed to {len(selected_tools)} tool(s) ({scope_label}).")
+    console.print(
+        f"\n[green]Done![/green] Installed to {len(selected_tools)} tool(s) ({scope_label})."
+    )
 
 
 @skills.command("uninstall")
@@ -238,7 +277,9 @@ def install(
     default=None,
     help="Uninstall scope: global (~/) or project (./)",
 )
-def uninstall(name: str | None, uninstall_all: bool, target: str | None, scope: str | None) -> None:
+def uninstall(
+    name: str | None, uninstall_all: bool, target: str | None, scope: str | None
+) -> None:
     """Uninstall a skill from AI coding tools."""
     skills_list, tools = _get_skills_or_exit()
 
@@ -252,7 +293,10 @@ def uninstall(name: str | None, uninstall_all: bool, target: str | None, scope: 
         skill = _resolve_skill(skills_list, name)
         if skill is None:
             click.echo(f"Error: Skill '{name}' not found", err=True)
-            click.echo(f"Available skills: {', '.join(s.path.name for s in skills_list)}", err=True)
+            click.echo(
+                f"Available skills: {', '.join(s.path.name for s in skills_list)}",
+                err=True,
+            )
             sys.exit(ExitCode.USER_ERROR)
         to_uninstall = [skill]
     else:
@@ -266,7 +310,10 @@ def uninstall(name: str | None, uninstall_all: bool, target: str | None, scope: 
     if target:
         selected_tools = _parse_target(target, tools)
     else:
-        selected_tools = _select_tools_interactive(tools, "Select targets to uninstall from (comma-separated numbers, or 'all')")
+        selected_tools = _select_tools_interactive(
+            tools,
+            "Select targets to uninstall from (comma-separated numbers, or 'all')",
+        )
 
     if not selected_tools:
         click.echo("Error: No valid tools selected", err=True)
@@ -277,7 +324,9 @@ def uninstall(name: str | None, uninstall_all: bool, target: str | None, scope: 
     for skill in to_uninstall:
         console.print(f"\nUninstalling [bold]{skill.path.name}[/bold] ({scope})...")
         for tool in selected_tools:
-            result = uninstall_skill(skill.path.name, tool, scope=scope, project_dir=project_dir)
+            result = uninstall_skill(
+                skill.path.name, tool, scope=scope, project_dir=project_dir
+            )
             if result == "ok":
                 console.print(f"  [green]✓[/green] {tool}")
             elif result == "not_installed":
