@@ -543,6 +543,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#ai" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AI 工具集成（可选）
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1313,6 +1324,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#ai" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AI 工具集成（可选）
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1428,32 +1450,45 @@
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="nb">cd</span><span class="w"> </span>perfetto-cli
 <a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span><span class="s2">&quot;.[dev]&quot;</span>
 </code></pre></div>
+<h3 id="ai">AI 工具集成（可选）<a class="headerlink" href="#ai" title="Permanent link">&para;</a></h3>
+<p>perfetto-cli 提供 skills 系统，可与 AI 编程助手集成。安装后，AI 工具能自动理解并使用 perfetto-cli 进行 trace 分析。</p>
+<p><strong>支持的 AI 工具：</strong> Claude Code、Cursor、Codex、Gemini CLI、OpenCode</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c1"># 交互式安装 — 自动检测 AI 工具并引导完成配置</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>perfetto-cli<span class="w"> </span>skills<span class="w"> </span>install
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="c1"># 或一键安装所有 skills 到所有检测到的工具</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>perfetto-cli<span class="w"> </span>skills<span class="w"> </span>install<span class="w"> </span>--all<span class="w"> </span>--target<span class="w"> </span>all<span class="w"> </span>--scope<span class="w"> </span>global
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="c1"># 查看安装状态</span>
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>perfetto-cli<span class="w"> </span>skills<span class="w"> </span>list
+</code></pre></div>
+<p>安装完成后，你可以自然地与 AI 助手对话 — 它会自动运行相应的 perfetto-cli 命令并解读结果。详见 <a href="../guide/ai-usage/">AI 辅助使用</a>。</p>
 <h2 id="_5">第一次分析<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
 <h3 id="1-trace">1. 获取 trace 文件<a class="headerlink" href="#1-trace" title="Permanent link">&para;</a></h3>
 <p>从设备抓取：</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>perfetto-cli<span class="w"> </span>trace<span class="w"> </span>start<span class="w"> </span>--duration<span class="w"> </span>10s
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>perfetto-cli<span class="w"> </span>trace<span class="w"> </span>stop
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>perfetto-cli<span class="w"> </span>trace<span class="w"> </span>start<span class="w"> </span>--duration<span class="w"> </span>10s
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>perfetto-cli<span class="w"> </span>trace<span class="w"> </span>stop
 </code></pre></div>
 <p>或使用已有的 <code>.perfetto-trace</code> 文件。</p>
 <h3 id="2">2. 运行分析<a class="headerlink" href="#2" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="c1"># 检测 ANR 事件</span>
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>perfetto-cli<span class="w"> </span>-t<span class="w"> </span>trace.perfetto-trace<span class="w"> </span>-p<span class="w"> </span>com.example.app<span class="w"> </span>anr<span class="w"> </span>detect
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="c1"># 检查帧性能</span>
-<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>perfetto-cli<span class="w"> </span>-t<span class="w"> </span>trace.perfetto-trace<span class="w"> </span>-p<span class="w"> </span>com.example.app<span class="w"> </span>frame<span class="w"> </span>jank
-<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>
-<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="c1"># 查看 CPU 利用率</span>
-<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>perfetto-cli<span class="w"> </span>-t<span class="w"> </span>trace.perfetto-trace<span class="w"> </span>-p<span class="w"> </span>com.example.app<span class="w"> </span>cpu<span class="w"> </span>utilization
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="c1"># 检测 ANR 事件</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>perfetto-cli<span class="w"> </span>-t<span class="w"> </span>trace.perfetto-trace<span class="w"> </span>-p<span class="w"> </span>com.example.app<span class="w"> </span>anr<span class="w"> </span>detect
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="c1"># 检查帧性能</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>perfetto-cli<span class="w"> </span>-t<span class="w"> </span>trace.perfetto-trace<span class="w"> </span>-p<span class="w"> </span>com.example.app<span class="w"> </span>frame<span class="w"> </span>jank
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="c1"># 查看 CPU 利用率</span>
+<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>perfetto-cli<span class="w"> </span>-t<span class="w"> </span>trace.perfetto-trace<span class="w"> </span>-p<span class="w"> </span>com.example.app<span class="w"> </span>cpu<span class="w"> </span>utilization
 </code></pre></div>
 <h3 id="3">3. 选择输出格式<a class="headerlink" href="#3" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="c1"># 人类友好的彩色输出（默认）</span>
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>perfetto-cli<span class="w"> </span>-t<span class="w"> </span>trace.perfetto-trace<span class="w"> </span>-p<span class="w"> </span>com.example.app<span class="w"> </span>frame<span class="w"> </span>jank
-<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>
-<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="c1"># ASCII 表格</span>
-<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>perfetto-cli<span class="w"> </span>-t<span class="w"> </span>trace.perfetto-trace<span class="w"> </span>-p<span class="w"> </span>com.example.app<span class="w"> </span>frame<span class="w"> </span>jank<span class="w"> </span>-f<span class="w"> </span>table
-<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>
-<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="c1"># JSON 用于脚本处理</span>
-<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>perfetto-cli<span class="w"> </span>-t<span class="w"> </span>trace.perfetto-trace<span class="w"> </span>-p<span class="w"> </span>com.example.app<span class="w"> </span>frame<span class="w"> </span>jank<span class="w"> </span>-f<span class="w"> </span>json
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="c1"># 人类友好的彩色输出（默认）</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>perfetto-cli<span class="w"> </span>-t<span class="w"> </span>trace.perfetto-trace<span class="w"> </span>-p<span class="w"> </span>com.example.app<span class="w"> </span>frame<span class="w"> </span>jank
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="c1"># ASCII 表格</span>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>perfetto-cli<span class="w"> </span>-t<span class="w"> </span>trace.perfetto-trace<span class="w"> </span>-p<span class="w"> </span>com.example.app<span class="w"> </span>frame<span class="w"> </span>jank<span class="w"> </span>-f<span class="w"> </span>table
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="c1"># JSON 用于脚本处理</span>
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>perfetto-cli<span class="w"> </span>-t<span class="w"> </span>trace.perfetto-trace<span class="w"> </span>-p<span class="w"> </span>com.example.app<span class="w"> </span>frame<span class="w"> </span>jank<span class="w"> </span>-f<span class="w"> </span>json
 </code></pre></div>
 <h2 id="_6">全局选项<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
 <table>

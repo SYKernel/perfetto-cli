@@ -543,6 +543,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#ai-tool-integration-optional" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AI Tool Integration (Optional)
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1313,6 +1324,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#ai-tool-integration-optional" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AI Tool Integration (Optional)
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1428,32 +1450,45 @@
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="nb">cd</span><span class="w"> </span>perfetto-cli
 <a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span><span class="s2">&quot;.[dev]&quot;</span>
 </code></pre></div>
+<h3 id="ai-tool-integration-optional">AI Tool Integration (Optional)<a class="headerlink" href="#ai-tool-integration-optional" title="Permanent link">&para;</a></h3>
+<p>perfetto-cli provides a skills system that integrates with AI coding assistants. Once installed, AI tools can automatically understand and use perfetto-cli for trace analysis.</p>
+<p><strong>Supported AI tools:</strong> Claude Code, Cursor, Codex, Gemini CLI, OpenCode</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c1"># Interactive install — detects your AI tools and guides you through setup</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>perfetto-cli<span class="w"> </span>skills<span class="w"> </span>install
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="c1"># Or install all skills to all detected tools at once</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>perfetto-cli<span class="w"> </span>skills<span class="w"> </span>install<span class="w"> </span>--all<span class="w"> </span>--target<span class="w"> </span>all<span class="w"> </span>--scope<span class="w"> </span>global
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="c1"># Check installation status</span>
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>perfetto-cli<span class="w"> </span>skills<span class="w"> </span>list
+</code></pre></div>
+<p>After installation, you can ask your AI assistant naturally — it will automatically run the appropriate perfetto-cli commands and interpret the results. See <a href="../guide/ai-usage/">AI-Powered Usage</a> for full documentation.</p>
 <h2 id="your-first-analysis">Your First Analysis<a class="headerlink" href="#your-first-analysis" title="Permanent link">&para;</a></h2>
 <h3 id="1-get-a-trace-file">1. Get a trace file<a class="headerlink" href="#1-get-a-trace-file" title="Permanent link">&para;</a></h3>
 <p>Either capture from a device:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>perfetto-cli<span class="w"> </span>trace<span class="w"> </span>start<span class="w"> </span>--duration<span class="w"> </span>10s
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>perfetto-cli<span class="w"> </span>trace<span class="w"> </span>stop
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>perfetto-cli<span class="w"> </span>trace<span class="w"> </span>start<span class="w"> </span>--duration<span class="w"> </span>10s
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>perfetto-cli<span class="w"> </span>trace<span class="w"> </span>stop
 </code></pre></div>
 <p>Or use an existing <code>.perfetto-trace</code> file.</p>
 <h3 id="2-run-an-analysis">2. Run an analysis<a class="headerlink" href="#2-run-an-analysis" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="c1"># Detect ANR events</span>
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>perfetto-cli<span class="w"> </span>-t<span class="w"> </span>trace.perfetto-trace<span class="w"> </span>-p<span class="w"> </span>com.example.app<span class="w"> </span>anr<span class="w"> </span>detect
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="c1"># Check frame performance</span>
-<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>perfetto-cli<span class="w"> </span>-t<span class="w"> </span>trace.perfetto-trace<span class="w"> </span>-p<span class="w"> </span>com.example.app<span class="w"> </span>frame<span class="w"> </span>jank
-<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>
-<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="c1"># View CPU utilization</span>
-<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>perfetto-cli<span class="w"> </span>-t<span class="w"> </span>trace.perfetto-trace<span class="w"> </span>-p<span class="w"> </span>com.example.app<span class="w"> </span>cpu<span class="w"> </span>utilization
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="c1"># Detect ANR events</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>perfetto-cli<span class="w"> </span>-t<span class="w"> </span>trace.perfetto-trace<span class="w"> </span>-p<span class="w"> </span>com.example.app<span class="w"> </span>anr<span class="w"> </span>detect
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="c1"># Check frame performance</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>perfetto-cli<span class="w"> </span>-t<span class="w"> </span>trace.perfetto-trace<span class="w"> </span>-p<span class="w"> </span>com.example.app<span class="w"> </span>frame<span class="w"> </span>jank
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="c1"># View CPU utilization</span>
+<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>perfetto-cli<span class="w"> </span>-t<span class="w"> </span>trace.perfetto-trace<span class="w"> </span>-p<span class="w"> </span>com.example.app<span class="w"> </span>cpu<span class="w"> </span>utilization
 </code></pre></div>
 <h3 id="3-choose-output-format">3. Choose output format<a class="headerlink" href="#3-choose-output-format" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="c1"># Human-friendly colored output (default)</span>
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>perfetto-cli<span class="w"> </span>-t<span class="w"> </span>trace.perfetto-trace<span class="w"> </span>-p<span class="w"> </span>com.example.app<span class="w"> </span>frame<span class="w"> </span>jank
-<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>
-<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="c1"># ASCII table</span>
-<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>perfetto-cli<span class="w"> </span>-t<span class="w"> </span>trace.perfetto-trace<span class="w"> </span>-p<span class="w"> </span>com.example.app<span class="w"> </span>frame<span class="w"> </span>jank<span class="w"> </span>-f<span class="w"> </span>table
-<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>
-<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="c1"># JSON for scripting</span>
-<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>perfetto-cli<span class="w"> </span>-t<span class="w"> </span>trace.perfetto-trace<span class="w"> </span>-p<span class="w"> </span>com.example.app<span class="w"> </span>frame<span class="w"> </span>jank<span class="w"> </span>-f<span class="w"> </span>json
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="c1"># Human-friendly colored output (default)</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>perfetto-cli<span class="w"> </span>-t<span class="w"> </span>trace.perfetto-trace<span class="w"> </span>-p<span class="w"> </span>com.example.app<span class="w"> </span>frame<span class="w"> </span>jank
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="c1"># ASCII table</span>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>perfetto-cli<span class="w"> </span>-t<span class="w"> </span>trace.perfetto-trace<span class="w"> </span>-p<span class="w"> </span>com.example.app<span class="w"> </span>frame<span class="w"> </span>jank<span class="w"> </span>-f<span class="w"> </span>table
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="c1"># JSON for scripting</span>
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>perfetto-cli<span class="w"> </span>-t<span class="w"> </span>trace.perfetto-trace<span class="w"> </span>-p<span class="w"> </span>com.example.app<span class="w"> </span>frame<span class="w"> </span>jank<span class="w"> </span>-f<span class="w"> </span>json
 </code></pre></div>
 <h2 id="global-options">Global Options<a class="headerlink" href="#global-options" title="Permanent link">&para;</a></h2>
 <table>
