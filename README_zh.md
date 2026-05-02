@@ -6,7 +6,7 @@
 [![PyPI](https://img.shields.io/pypi/v/perfetto-cli)](https://pypi.org/project/perfetto-cli/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-[English](README.md) | 中文
+[English](README.md) | 中文 | [文档站点](https://sykernel.github.io/perfetto-cli/zh/)
 
 ---
 

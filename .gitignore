@@ -42,9 +42,13 @@ traces/
 # Internal tooling (not for public repo)
 .claude/
 openspec/
-docs/
+docs/superpowers/
+.superpowers/
 perfetto-docs
 perfetto-cli-usage-workspace/
+
+# MkDocs build output
+site/
 
 # Misc
 *.log

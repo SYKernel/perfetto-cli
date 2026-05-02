@@ -1,0 +1,82 @@
+site_name: perfetto-cli
+site_url: https://sykernel.github.io/perfetto-cli/
+site_description: CLI tool for Android Perfetto trace analysis
+repo_url: https://github.com/SYKernel/perfetto-cli
+repo_name: SYKernel/perfetto-cli
+
+theme:
+  name: material
+  language: en
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.expand
+    - navigation.top
+    - search.highlight
+    - search.suggest
+    - content.code.copy
+  palette:
+    - scheme: default
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - scheme: slate
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+
+exclude_docs: |
+  superpowers/
+
+plugins:
+  - search
+  - i18n:
+      docs_structure: folder
+      languages:
+        - locale: en
+          name: English
+          default: true
+          build: true
+        - locale: zh
+          name: 中文
+          build: true
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.inlinehilite
+  - toc:
+      permalink: true
+  - attr_list
+  - md_in_html
+
+nav:
+  - Home: index.md
+  - Getting Started: getting-started.md
+  - User Guide:
+      - ANR Detection: guide/anr.md
+      - Frame Jank Analysis: guide/frame.md
+      - CPU Profiling: guide/cpu.md
+      - Memory Analysis: guide/memory.md
+      - Binder Transactions: guide/binder.md
+      - Raw SQL Queries: guide/query.md
+      - Trace Capture: guide/trace.md
+      - AI-Powered Usage: guide/ai-usage.md
+      - Skills Management: guide/skills.md
+  - Reference:
+      - CLI Commands: reference/cli.md
+      - Configuration: reference/configuration.md
+      - Output Formats: reference/output-formats.md
+  - Development:
+      - Contributing: development/contributing.md
+      - Architecture: development/architecture.md
+      - Changelog: development/changelog.md
