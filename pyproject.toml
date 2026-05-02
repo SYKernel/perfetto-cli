@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "perfetto-cli"
-version = "0.2.0"
+version = "0.3.0"
 description = "CLI tool for Perfetto trace analysis - ANR, frame, CPU, memory, binder profiling"
 readme = "README.md"
 license = "MIT"

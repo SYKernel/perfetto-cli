@@ -5,6 +5,15 @@
 格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，
 项目遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [0.3.0] - 2026-05-02
+
+### 新增
+
+- **文档站点**：基于 MkDocs Material 主题的 GitHub Pages 文档站点
+- **双语文档**：完整的中英文文档（基于目录的 i18n 方案）
+- **AI 使用指南**：专门的指南介绍如何配合 Claude Code、Cursor 等 AI 编程工具使用
+- **自动部署**：GitHub Actions 工作流，推送时自动部署文档
+
 ## [0.2.0] - 2026-05-01
 
 ### 新增
