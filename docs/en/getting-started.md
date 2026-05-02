@@ -27,6 +27,25 @@ cd perfetto-cli
 pip install -e ".[dev]"
 ```
 
+### AI Tool Integration (Optional)
+
+perfetto-cli provides a skills system that integrates with AI coding assistants. Once installed, AI tools can automatically understand and use perfetto-cli for trace analysis.
+
+**Supported AI tools:** Claude Code, Cursor, Codex, Gemini CLI, OpenCode
+
+```bash
+# Interactive install — detects your AI tools and guides you through setup
+perfetto-cli skills install
+
+# Or install all skills to all detected tools at once
+perfetto-cli skills install --all --target all --scope global
+
+# Check installation status
+perfetto-cli skills list
+```
+
+After installation, you can ask your AI assistant naturally — it will automatically run the appropriate perfetto-cli commands and interpret the results. See [AI-Powered Usage](guide/ai-usage.md) for full documentation.
+
 ## Your First Analysis
 
 ### 1. Get a trace file

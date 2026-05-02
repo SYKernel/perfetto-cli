@@ -22,6 +22,26 @@ pip install perfetto-cli
 uvx perfetto-cli --help
 ```
 
+### AI 工具集成（可选）
+
+perfetto-cli 提供 skills 系统，可与 AI 编程助手（Claude Code、Cursor、Codex、Gemini CLI、OpenCode）集成。安装后，AI 工具能自动理解并使用 perfetto-cli 进行 trace 分析。
+
+```bash
+# 交互式安装 — 自动检测 AI 工具并引导完成配置
+perfetto-cli skills install
+
+# 或一键安装所有 skills 到所有检测到的工具
+perfetto-cli skills install --all --target all --scope global
+```
+
+安装完成后，你可以自然地与 AI 助手对话：
+
+```
+> 我的应用感觉很卡，帮我分析这个 trace：./app-trace.perfetto-trace
+```
+
+AI 会自动运行相应的 perfetto-cli 命令并解读结果。详见 [AI 辅助使用](https://sykernel.github.io/perfetto-cli/zh/guide/ai-usage/)。
+
 ## 快速开始
 
 ```bash

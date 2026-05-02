@@ -22,6 +22,26 @@ Or run directly without installation via uvx:
 uvx perfetto-cli --help
 ```
 
+### AI Tool Integration (Optional)
+
+perfetto-cli provides a skills system that integrates with AI coding assistants (Claude Code, Cursor, Codex, Gemini CLI, OpenCode). Once installed, AI tools can automatically understand and use perfetto-cli for trace analysis.
+
+```bash
+# Interactive install — detects your AI tools and guides you through setup
+perfetto-cli skills install
+
+# Or install all skills to all detected tools at once
+perfetto-cli skills install --all --target all --scope global
+```
+
+After installation, you can ask your AI assistant naturally:
+
+```
+> My app feels laggy, analyze this trace: ./app-trace.perfetto-trace
+```
+
+The AI will automatically run the appropriate perfetto-cli commands and interpret the results. See [AI-Powered Usage](https://sykernel.github.io/perfetto-cli/en/guide/ai-usage/) for details.
+
 ## Quick Start
 
 ```bash
