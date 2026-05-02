@@ -1,0 +1,241 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+    <url>
+        <loc>https://sykernel.github.io/perfetto-cli/</loc>
+        <lastmod>2026-05-02</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://sykernel.github.io/perfetto-cli/"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://sykernel.github.io/perfetto-cli/zh/"/>
+    </url>
+    <url>
+        <loc>https://sykernel.github.io/perfetto-cli/getting-started/</loc>
+        <lastmod>2026-05-02</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://sykernel.github.io/perfetto-cli/getting-started/"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://sykernel.github.io/perfetto-cli/zh/getting-started/"/>
+    </url>
+    <url>
+        <loc>https://sykernel.github.io/perfetto-cli/development/architecture/</loc>
+        <lastmod>2026-05-02</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://sykernel.github.io/perfetto-cli/development/architecture/"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://sykernel.github.io/perfetto-cli/zh/development/architecture/"/>
+    </url>
+    <url>
+        <loc>https://sykernel.github.io/perfetto-cli/development/changelog/</loc>
+        <lastmod>2026-05-02</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://sykernel.github.io/perfetto-cli/development/changelog/"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://sykernel.github.io/perfetto-cli/zh/development/changelog/"/>
+    </url>
+    <url>
+        <loc>https://sykernel.github.io/perfetto-cli/development/contributing/</loc>
+        <lastmod>2026-05-02</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://sykernel.github.io/perfetto-cli/development/contributing/"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://sykernel.github.io/perfetto-cli/zh/development/contributing/"/>
+    </url>
+    <url>
+        <loc>https://sykernel.github.io/perfetto-cli/guide/ai-usage/</loc>
+        <lastmod>2026-05-02</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://sykernel.github.io/perfetto-cli/guide/ai-usage/"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://sykernel.github.io/perfetto-cli/zh/guide/ai-usage/"/>
+    </url>
+    <url>
+        <loc>https://sykernel.github.io/perfetto-cli/guide/anr/</loc>
+        <lastmod>2026-05-02</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://sykernel.github.io/perfetto-cli/guide/anr/"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://sykernel.github.io/perfetto-cli/zh/guide/anr/"/>
+    </url>
+    <url>
+        <loc>https://sykernel.github.io/perfetto-cli/guide/binder/</loc>
+        <lastmod>2026-05-02</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://sykernel.github.io/perfetto-cli/guide/binder/"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://sykernel.github.io/perfetto-cli/zh/guide/binder/"/>
+    </url>
+    <url>
+        <loc>https://sykernel.github.io/perfetto-cli/guide/cpu/</loc>
+        <lastmod>2026-05-02</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://sykernel.github.io/perfetto-cli/guide/cpu/"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://sykernel.github.io/perfetto-cli/zh/guide/cpu/"/>
+    </url>
+    <url>
+        <loc>https://sykernel.github.io/perfetto-cli/guide/frame/</loc>
+        <lastmod>2026-05-02</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://sykernel.github.io/perfetto-cli/guide/frame/"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://sykernel.github.io/perfetto-cli/zh/guide/frame/"/>
+    </url>
+    <url>
+        <loc>https://sykernel.github.io/perfetto-cli/guide/memory/</loc>
+        <lastmod>2026-05-02</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://sykernel.github.io/perfetto-cli/guide/memory/"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://sykernel.github.io/perfetto-cli/zh/guide/memory/"/>
+    </url>
+    <url>
+        <loc>https://sykernel.github.io/perfetto-cli/guide/query/</loc>
+        <lastmod>2026-05-02</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://sykernel.github.io/perfetto-cli/guide/query/"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://sykernel.github.io/perfetto-cli/zh/guide/query/"/>
+    </url>
+    <url>
+        <loc>https://sykernel.github.io/perfetto-cli/guide/skills/</loc>
+        <lastmod>2026-05-02</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://sykernel.github.io/perfetto-cli/guide/skills/"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://sykernel.github.io/perfetto-cli/zh/guide/skills/"/>
+    </url>
+    <url>
+        <loc>https://sykernel.github.io/perfetto-cli/guide/trace/</loc>
+        <lastmod>2026-05-02</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://sykernel.github.io/perfetto-cli/guide/trace/"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://sykernel.github.io/perfetto-cli/zh/guide/trace/"/>
+    </url>
+    <url>
+        <loc>https://sykernel.github.io/perfetto-cli/reference/cli/</loc>
+        <lastmod>2026-05-02</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://sykernel.github.io/perfetto-cli/reference/cli/"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://sykernel.github.io/perfetto-cli/zh/reference/cli/"/>
+    </url>
+    <url>
+        <loc>https://sykernel.github.io/perfetto-cli/reference/configuration/</loc>
+        <lastmod>2026-05-02</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://sykernel.github.io/perfetto-cli/reference/configuration/"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://sykernel.github.io/perfetto-cli/zh/reference/configuration/"/>
+    </url>
+    <url>
+        <loc>https://sykernel.github.io/perfetto-cli/reference/output-formats/</loc>
+        <lastmod>2026-05-02</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://sykernel.github.io/perfetto-cli/reference/output-formats/"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://sykernel.github.io/perfetto-cli/zh/reference/output-formats/"/>
+    </url>
+    <url>
+        <loc>https://sykernel.github.io/perfetto-cli/zh/</loc>
+        <lastmod>2026-05-02</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://sykernel.github.io/perfetto-cli/zh/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://sykernel.github.io/perfetto-cli/"/>
+    </url>
+    <url>
+        <loc>https://sykernel.github.io/perfetto-cli/zh/getting-started/</loc>
+        <lastmod>2026-05-02</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://sykernel.github.io/perfetto-cli/zh/getting-started/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://sykernel.github.io/perfetto-cli/getting-started/"/>
+    </url>
+    <url>
+        <loc>https://sykernel.github.io/perfetto-cli/zh/development/architecture/</loc>
+        <lastmod>2026-05-02</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://sykernel.github.io/perfetto-cli/zh/development/architecture/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://sykernel.github.io/perfetto-cli/development/architecture/"/>
+    </url>
+    <url>
+        <loc>https://sykernel.github.io/perfetto-cli/zh/development/changelog/</loc>
+        <lastmod>2026-05-02</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://sykernel.github.io/perfetto-cli/zh/development/changelog/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://sykernel.github.io/perfetto-cli/development/changelog/"/>
+    </url>
+    <url>
+        <loc>https://sykernel.github.io/perfetto-cli/zh/development/contributing/</loc>
+        <lastmod>2026-05-02</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://sykernel.github.io/perfetto-cli/zh/development/contributing/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://sykernel.github.io/perfetto-cli/development/contributing/"/>
+    </url>
+    <url>
+        <loc>https://sykernel.github.io/perfetto-cli/zh/guide/ai-usage/</loc>
+        <lastmod>2026-05-02</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://sykernel.github.io/perfetto-cli/zh/guide/ai-usage/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://sykernel.github.io/perfetto-cli/guide/ai-usage/"/>
+    </url>
+    <url>
+        <loc>https://sykernel.github.io/perfetto-cli/zh/guide/anr/</loc>
+        <lastmod>2026-05-02</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://sykernel.github.io/perfetto-cli/zh/guide/anr/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://sykernel.github.io/perfetto-cli/guide/anr/"/>
+    </url>
+    <url>
+        <loc>https://sykernel.github.io/perfetto-cli/zh/guide/binder/</loc>
+        <lastmod>2026-05-02</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://sykernel.github.io/perfetto-cli/zh/guide/binder/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://sykernel.github.io/perfetto-cli/guide/binder/"/>
+    </url>
+    <url>
+        <loc>https://sykernel.github.io/perfetto-cli/zh/guide/cpu/</loc>
+        <lastmod>2026-05-02</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://sykernel.github.io/perfetto-cli/zh/guide/cpu/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://sykernel.github.io/perfetto-cli/guide/cpu/"/>
+    </url>
+    <url>
+        <loc>https://sykernel.github.io/perfetto-cli/zh/guide/frame/</loc>
+        <lastmod>2026-05-02</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://sykernel.github.io/perfetto-cli/zh/guide/frame/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://sykernel.github.io/perfetto-cli/guide/frame/"/>
+    </url>
+    <url>
+        <loc>https://sykernel.github.io/perfetto-cli/zh/guide/memory/</loc>
+        <lastmod>2026-05-02</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://sykernel.github.io/perfetto-cli/zh/guide/memory/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://sykernel.github.io/perfetto-cli/guide/memory/"/>
+    </url>
+    <url>
+        <loc>https://sykernel.github.io/perfetto-cli/zh/guide/query/</loc>
+        <lastmod>2026-05-02</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://sykernel.github.io/perfetto-cli/zh/guide/query/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://sykernel.github.io/perfetto-cli/guide/query/"/>
+    </url>
+    <url>
+        <loc>https://sykernel.github.io/perfetto-cli/zh/guide/skills/</loc>
+        <lastmod>2026-05-02</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://sykernel.github.io/perfetto-cli/zh/guide/skills/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://sykernel.github.io/perfetto-cli/guide/skills/"/>
+    </url>
+    <url>
+        <loc>https://sykernel.github.io/perfetto-cli/zh/guide/trace/</loc>
+        <lastmod>2026-05-02</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://sykernel.github.io/perfetto-cli/zh/guide/trace/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://sykernel.github.io/perfetto-cli/guide/trace/"/>
+    </url>
+    <url>
+        <loc>https://sykernel.github.io/perfetto-cli/zh/reference/cli/</loc>
+        <lastmod>2026-05-02</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://sykernel.github.io/perfetto-cli/zh/reference/cli/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://sykernel.github.io/perfetto-cli/reference/cli/"/>
+    </url>
+    <url>
+        <loc>https://sykernel.github.io/perfetto-cli/zh/reference/configuration/</loc>
+        <lastmod>2026-05-02</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://sykernel.github.io/perfetto-cli/zh/reference/configuration/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://sykernel.github.io/perfetto-cli/reference/configuration/"/>
+    </url>
+    <url>
+        <loc>https://sykernel.github.io/perfetto-cli/zh/reference/output-formats/</loc>
+        <lastmod>2026-05-02</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://sykernel.github.io/perfetto-cli/zh/reference/output-formats/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://sykernel.github.io/perfetto-cli/reference/output-formats/"/>
+    </url>
+</urlset>
