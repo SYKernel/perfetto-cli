@@ -43,7 +43,6 @@ traces/
 .claude/
 openspec/
 docs/
-skills/
 perfetto-docs
 perfetto-cli-usage-workspace/
 

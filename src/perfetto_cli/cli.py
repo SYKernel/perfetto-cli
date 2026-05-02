@@ -122,6 +122,7 @@ from perfetto_cli.commands.memory import memory  # noqa: E402
 from perfetto_cli.commands.binder import binder  # noqa: E402
 from perfetto_cli.commands.query import query  # noqa: E402
 from perfetto_cli.commands.trace import trace  # noqa: E402
+from perfetto_cli.commands.skills import skills  # noqa: E402
 
 cli.add_command(anr)
 cli.add_command(frame)
@@ -130,6 +131,7 @@ cli.add_command(memory)
 cli.add_command(binder)
 cli.add_command(query)
 cli.add_command(trace)
+cli.add_command(skills)
 
 
 def main() -> None:

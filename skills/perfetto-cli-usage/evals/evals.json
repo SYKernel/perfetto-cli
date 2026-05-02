@@ -1,0 +1,23 @@
+{
+  "skill_name": "perfetto-cli-usage",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "我有一个 trace 文件在 traces/trace-20260420-152639.perfetto-trace，帮我分析一下这个应用为什么会卡顿，进程名是 com.miui.home",
+      "expected_output": "应使用 frame jank 和 frame summary 命令分析帧卡顿，配合 cpu hotspots 定位热点函数",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "用户反馈 app 出现 ANR 了，trace 文件在 traces/trace-20260420-152639.perfetto-trace，进程是 com.example.app，帮我定位原因",
+      "expected_output": "应先执行 anr detect 检测 ANR 事件，再用 anr root-cause 做根因分析",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "我想从手机上抓一段 20 秒的 perfetto trace，然后分析 CPU 使用情况",
+      "expected_output": "应先用 trace run --duration 20s 采集，再用 cpu utilization 和 cpu hotspots 分析",
+      "files": []
+    }
+  ]
+}
